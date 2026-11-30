@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-11-30T12:01:37.298342+00:00",
+  "summary": "一个仅用于展示的 PC 端应用，包含一个写死显示字符串“hello world”的页面，无后端 API 接口，不启用认证与权限控制。应用采用侧边导航布局，启用页头，禁用页脚。",
+  "source_request": "请为新应用「纯展示页面」完成需求、产品、UI（可跳过）和技术规划。；应用场景：我要开发一个简单的纯展示的hello world页面，只展示写死的字符串“hello world”，不需要任何后端api接口；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。",
+  "app_info": {
+    "name": "纯展示页面",
+    "summary": "一个仅用于展示的 PC 端应用，包含一个写死显示字符串“hello world”的页面，无后端 API 接口，不启用认证与权限控制。应用采用侧边导航布局，启用页头，禁用页脚。",
+    "target": "",
+    "route_root_path": "/page",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "访问者",
+      "description": "浏览应用页面并查看展示内容的业务参与者。",
+      "id": "business_user"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "Hello World 展示管理",
+      "description": "负责向访问者展示固定的静态文本“hello world”。模块不涉及数据维护、编辑操作或后端接口交互，页面内容为写死的展示字符串。该模块承载应用的唯一展示页面，作为应用首页。",
+      "priority": "must",
+      "id": "hello_world_display_management"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Hello World 展示页",
+      "path": "/page/hello-world-display",
+      "module_id": "hello_world_display_management",
+      "description": "应用首页，用于展示写死的静态字符串“hello world”。页面不提供任何输入、编辑或提交操作，仅呈现展示内容；采用侧边导航布局，显示页头，不显示页脚。",
+      "pageId": "hello_world_display"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "查看 Hello World 展示内容",
+      "steps": [
+        "访问者通过侧边导航进入应用首页 Hello World 展示页。",
+        "系统在页面中呈现写死的静态字符串“hello world”。",
+        "访问者查看页面展示内容，无需进行任何操作。"
+      ],
+      "id": "hello_world_display_view",
+      "description": "访问者打开应用首页并查看固定展示字符串的过程。流程不涉及认证、权限校验或后端接口调用。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "{\"version\":\"1.0\",\"status\":\"completed\",\"generated_at\":\"2025-01-01T00:00:00Z\",\"app_info\":{\"name\":\"纯展示页面\",\"summary\":\"一个仅用于展示的 PC 端应用，包含一个写死显示字符串“hello world”的页面，无后端 API 接口，不启用认证与权限控制。应用采用侧边导航布局，启用页头，禁用页脚。\",\"route_root_path\":\"/\"},\"user_roles\":[{\"id\":\"business_user\",\"name\":\"访问者\",\"description\":\"浏览应用页面并查看展示内容的业务参与者。\"}],\"feature_modules\":[{\"id\":\"hello_world_display_management\",\"name\":\"Hello World 展示管理\",\"description\":\"负责向访问者展示固定的静态文本“hello world”。模块不涉及数据维护、编辑操作或后端接口交互，页面内容为写死的展示字符串。该模块承载应用的唯一展示页面，作为应用首页。\"}],\"pages\":[{\"pageId\":\"hello_world_display\",\"name\":\"Hello World 展示页\",\"path\":\"/\",\"module_id\":\"hello_world_display_management\",\"description\":\"应用首页，用于展示写死的静态字符串“hello world”。页面不提供任何输入、编辑或提交操作，仅呈现展示内容；采用侧边导航布局，显示页头，不显示页脚。\"}],\"business_flows\":[{\"id\":\"hello_world_display_view\",\"name\":\"查看 Hello World 展示内容\",\"description\":\"访问者打开应用首页并查看固定展示字符串的过程。流程不涉及认证、权限校验或后端接口调用。\",\"steps\":[\"访问者通过侧边导航进入应用首页 Hello World 展示页。\",\"系统在页面中呈现写死的静态字符串“hello world”。\",\"访问者查看页面展示内容，无需进行任何操作。\"]}],\"authentication_requirements\":{\"enabled\":false,\"sourceRefs\":[]},\"authorization_requirements\":{\"restrictedPages\":[],\"restrictedOperations\":[]},\"deleted_pages\":[]}",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-v4.1-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}

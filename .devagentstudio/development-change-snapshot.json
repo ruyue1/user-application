@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "sourceBranch": "v_ory_1",
+  "changeId": null,
+  "writtenAt": "2026-11-30T12:03:05.523934+00:00",
+  "pages": {
+    "hello_world_display": "added"
+  },
+  "entities": {},
+  "endpoints": {}
+}
