@@ -1,0 +1,60 @@
+{
+  "schema_version": "product-plan.v5",
+  "version": "0.1.0",
+  "generated_at": "2026-11-30T06:05:48.227469+00:00",
+  "requirement_spec_sha256": "f9cb88f8d8cf32f8f1dedb7218dd77b1fcabf60dd98de38969d168a29d6b3ef0",
+  "app": {
+    "name": "简单测试",
+    "summary": "「简单测试」是一个面向 PC 终端的轻量应用，业务范围仅为在一个页面中展示系统当前时间。应用采用侧边导航（side）布局，页头启用、页脚禁用；平台数据源类型配置为 database，但业务上不涉及后端接口与 API，时间展示不依赖服务端数据。认证不启用，也不做权限控制。应用唯一的业务参与者是普通用户，其职责为在唯一的系统时间展示页面上查看系统时间，不进行任何数据录入、编辑或维护操作。"
+  },
+  "business_flows": [
+    {
+      "name": "查看系统时间",
+      "steps": [
+        "普通用户打开应用，进入路径为 / 的系统时间展示页面（应用首页）。",
+        "页面加载并展示系统当前时间，展示内容仅取系统时间，不调用后端接口与 API。",
+        "普通用户在页面上查看系统时间，完成该应用唯一的业务目标。"
+      ],
+      "id": "view_system_time",
+      "description": "普通用户通过唯一页面获取系统当前时间的业务流程。该流程无需登录、无前置数据准备，也不涉及后端数据读写。"
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "system_time_display_page",
+      "name": "系统时间展示",
+      "path": "/page/system-time-display",
+      "module_id": "system_time_display",
+      "description": "应用唯一页面，也是应用首页，用于展示系统当前时间。页面采用侧边导航布局，页头启用、页脚禁用。页面加载后直接呈现系统时间，不调用后端接口与 API，也不提供数据录入、编辑、删除或其他交互操作。普通用户在该页面上只能查看系统时间。",
+      "goal": "让普通用户打开应用后直接查看系统当前时间，完成应用唯一的展示目标。",
+      "information_items": [
+        {
+          "itemId": "system_current_time",
+          "label": "系统当前时间",
+          "description": "页面展示的系统当前时间，供普通用户查看；该信息为只读内容，不涉及编辑或维护。"
+        }
+      ],
+      "actions": [],
+      "navigation_targets": [],
+      "acceptance_criteria": [
+        "普通用户无需登录即可访问“系统时间展示”页面，页面路径为 /page/system-time-display。",
+        "页面加载后直接展示系统当前时间，该信息为只读内容。",
+        "页面上不提供新增、编辑、删除、提交或导出等用户操作。",
+        "页面采用侧边导航布局，页头启用，页脚禁用。",
+        "该页面是应用唯一页面，也是用户查看系统时间的唯一入口。"
+      ],
+      "_change_status": "added"
+    }
+  ],
+  "authorizationTargets": {
+    "pageRules": [],
+    "operationRules": []
+  },
+  "product_acceptance_criteria": [
+    "应用只包含“系统时间展示”一个页面，普通用户打开应用即可进入并查看系统当前时间。",
+    "系统时间展示页面的路径为 /page/system-time-display，页面加载后直接呈现系统当前时间。",
+    "普通用户在系统时间展示页面只能查看系统当前时间，不出现新增、编辑、删除或其他数据维护操作。",
+    "应用面向 PC 终端，采用侧边导航布局，页头启用，页脚禁用；认证不启用且不涉及权限控制。"
+  ],
+  "confirmation_status": "confirmed"
+}

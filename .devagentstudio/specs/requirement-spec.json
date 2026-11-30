@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-11-30T06:05:31.104057+00:00",
+  "summary": "「简单测试」是一个面向 PC 终端的轻量应用，业务范围仅为在一个页面中展示系统当前时间。应用采用侧边导航（side）布局，页头启用、页脚禁用；平台数据源类型配置为 database，但业务上不涉及后端接口与 API，时间展示不依赖服务端数据。认证不启用，也不做权限控制。应用唯一的业务参与者是普通用户，其职责为在唯一的系统时间展示页面上查看系统时间，不进行任何数据录入、编辑或维护操作。",
+  "source_request": "请为新应用「简单测试」完成需求、产品、UI（可跳过）和技术规划。；应用场景：只有一个页面，显示系统时间，没有后端接口和api；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。；补充确认：业务角色为已选：普通用户",
+  "app_info": {
+    "name": "简单测试",
+    "summary": "「简单测试」是一个面向 PC 终端的轻量应用，业务范围仅为在一个页面中展示系统当前时间。应用采用侧边导航（side）布局，页头启用、页脚禁用；平台数据源类型配置为 database，但业务上不涉及后端接口与 API，时间展示不依赖服务端数据。认证不启用，也不做权限控制。应用唯一的业务参与者是普通用户，其职责为在唯一的系统时间展示页面上查看系统时间，不进行任何数据录入、编辑或维护操作。",
+    "target": "",
+    "route_root_path": "/page",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "普通用户",
+      "description": "应用的唯一业务角色，负责打开并查看系统时间展示页面，获取当前系统时间；不承担数据维护或其他业务操作职责。",
+      "id": "normal_user"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "系统时间展示",
+      "description": "该模块承担应用的唯一业务能力：在系统时间展示页面上呈现系统当前时间。模块管理的信息仅为系统时间这一展示内容，不维护任何业务数据；支持的操作是查看系统时间，不提供新增、编辑、删除等写入操作。模块业务规则：时间展示仅使用系统时间，不依赖后端接口与 API；应用只有一个页面，不存在跨页面或跨模块的数据传递与一致性规则；普通用户在该模块内仅具备查看行为。",
+      "priority": "must",
+      "id": "system_time_display"
+    }
+  ],
+  "pages": [
+    {
+      "name": "系统时间展示",
+      "path": "/page/system-time-display",
+      "module_id": "system_time_display",
+      "description": "应用唯一页面，也是应用首页，用于展示系统当前时间。页面采用侧边导航布局，页头启用、页脚禁用。页面加载后直接呈现系统时间，不调用后端接口与 API，也不提供数据录入、编辑、删除或其他交互操作。普通用户在该页面上只能查看系统时间。",
+      "pageId": "system_time_display_page"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "查看系统时间",
+      "steps": [
+        "普通用户打开应用，进入路径为 / 的系统时间展示页面（应用首页）。",
+        "页面加载并展示系统当前时间，展示内容仅取系统时间，不调用后端接口与 API。",
+        "普通用户在页面上查看系统时间，完成该应用唯一的业务目标。"
+      ],
+      "id": "view_system_time",
+      "description": "普通用户通过唯一页面获取系统当前时间的业务流程。该流程无需登录、无前置数据准备，也不涉及后端数据读写。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "{\n  \"version\": \"1.0\",\n  \"status\": \"draft\",\n  \"generated_at\": \"2025-01-01T00:00:00Z\",\n  \"app_info\": {\n    \"name\": \"简单测试\",\n    \"summary\": \"「简单测试」是一个面向 PC 终端的轻量应用，业务范围仅为在一个页面中展示系统当前时间。应用采用侧边导航（side）布局，页头启用、页脚禁用；平台数据源类型配置为 database，但业务上不涉及后端接口与 API，时间展示不依赖服务端数据。认证不启用，也不做权限控制。应用唯一的业务参与者是普通用户，其职责为在唯一的系统时间展示页面上查看系统时间，不进行任何数据录入、编辑或维护操作。\",\n    \"route_root_path\": \"/\"\n  },\n  \"user_roles\": [\n    {\n      \"id\": \"normal_user\",\n      \"name\": \"普通用户\",\n      \"description\": \"应用的唯一业务角色，负责打开并查看系统时间展示页面，获取当前系统时间；不承担数据维护或其他业务操作职责。\"\n    }\n  ],\n  \"feature_modules\": [\n    {\n      \"id\": \"system_time_display\",\n      \"name\": \"系统时间展示\",\n      \"description\": \"该模块承担应用的唯一业务能力：在系统时间展示页面上呈现系统当前时间。模块管理的信息仅为系统时间这一展示内容，不维护任何业务数据；支持的操作是查看系统时间，不提供新增、编辑、删除等写入操作。模块业务规则：时间展示仅使用系统时间，不依赖后端接口与 API；应用只有一个页面，不存在跨页面或跨模块的数据传递与一致性规则；普通用户在该模块内仅具备查看行为。\"\n    }\n  ],\n  \"pages\": [\n    {\n      \"pageId\": \"system_time_display_page\",\n      \"name\": \"系统时间展示\",\n      \"path\": \"/\",\n      \"module_id\": \"system_time_display\",\n      \"description\": \"应用唯一页面，也是应用首页，用于展示系统当前时间。页面采用侧边导航布局，页头启用、页脚禁用。页面加载后直接呈现系统时间，不调用后端接口与 API，也不提供数据录入、编辑、删除或其他交互操作。普通用户在该页面上只能查看系统时间。\"\n    }\n  ],\n  \"business_flows\": [\n    {\n      \"id\": \"view_system_time\",\n      \"name\": \"查看系统时间\",\n      \"description\": \"普通用户通过唯一页面获取系统当前时间的业务流程。该流程无需登录、无前置数据准备，也不涉及后端数据读写。\",\n      \"steps\": [\n        \"普通用户打开应用，进入路径为 / 的系统时间展示页面（应用首页）。\",\n        \"页面加载并展示系统当前时间，展示内容仅取系统时间，不调用后端接口与 API。\",\n        \"普通用户在页面上查看系统时间，完成该应用唯一的业务目标。\"\n      ]\n    }\n  ],\n  \"authentication_requirements\": {\n    \"enabled\": false,\n    \"sourceRefs\": []\n  },\n  \"authorization_requirements\": {\n    \"restrictedPages\": [],\n    \"restrictedOperations\": []\n  }\n}",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}
