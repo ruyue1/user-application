@@ -1,0 +1,67 @@
+{
+  "schema_version": "product-plan.v5",
+  "version": "0.1.0",
+  "generated_at": "2026-12-01T07:46:19.528574+00:00",
+  "requirement_spec_sha256": "62b4179e6368ba355a04a6566b6074a686d3865ea1b2d4d095e7e85bd2294724",
+  "app": {
+    "name": "纯展示应用",
+    "summary": "一个面向 PC 端的轻量级纯静态展示应用，其唯一功能是在界面上展示固定字符串“hello world”。该应用不包含任何后端 API 接口，不进行数据读写，也不包含用户认证与权限控制。应用采用侧边导航布局，启用页头、禁用页脚。"
+  },
+  "business_flows": [
+    {
+      "name": "Hello World 内容查看",
+      "steps": [
+        "访客在 PC 端浏览器中打开应用的首页路径“/”。",
+        "系统按侧边导航布局渲染页面，展示已启用的页头并隐藏页脚。",
+        "首页展示写死的字符串“hello world”，不发起任何后端 API 请求。"
+      ],
+      "id": "hello_world_viewing",
+      "description": "访客打开应用并查看固定展示内容的最简流程，整个过程无需登录、无需数据交互。"
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "hello_world_display",
+      "name": "Hello World 展示页",
+      "path": "/page/hello-world-display",
+      "module_id": "hello_world_display_management",
+      "description": "应用首页，用于在 PC 端展示固定字符串“hello world”。页面采用侧边导航布局，启用页头、禁用页脚。页面仅呈现该写死字符串，不提供任何按钮、表单或交互操作，不调用任何后端 API 接口。",
+      "goal": "在 PC 端向访客原样呈现固定文案“hello world”，让访客无需登录、无需任何操作即可直接看到该展示内容。",
+      "information_items": [
+        {
+          "itemId": "hello_world_text",
+          "label": "Hello World 展示文案",
+          "description": "页面上展示的固定字符串“hello world”，内容写死、不可编辑，访客看到的内容始终与之一致。"
+        },
+        {
+          "itemId": "page_title_context",
+          "label": "页面标题与归属说明",
+          "description": "页头与侧边导航中体现的页面名称“Hello World 展示页”及其所属模块，帮助访客确认当前所处页面。"
+        }
+      ],
+      "actions": [],
+      "navigation_targets": [],
+      "acceptance_criteria": [
+        "访客在 PC 端浏览器访问路径“/page/hello-world-display”时，页面成功打开并展示固定字符串“hello world”。",
+        "页面展示的字符串与“hello world”完全一致，不因访问次数、访问时间或访问者不同而变化。",
+        "页面采用侧边导航布局，页头已展示，页脚不出现。",
+        "页面不提供任何按钮、表单或可提交的交互控件，访客仅能浏览展示内容。",
+        "页面在未登录状态下可直接完整查看，不会出现登录或身份校验提示。",
+        "页面内容不依赖任何外部数据读取，访客刷新页面后展示内容保持相同。"
+      ],
+      "_change_status": "added"
+    }
+  ],
+  "authorizationTargets": {
+    "pageRules": [],
+    "operationRules": []
+  },
+  "product_acceptance_criteria": [
+    "访客在 PC 端打开应用首页即可看到固定字符串“hello world”，无需登录、无需任何前置操作。",
+    "整个应用仅包含“Hello World 展示页”一个页面，不提供新增、编辑、删除等任何数据操作入口。",
+    "应用采用侧边导航布局，启用页头、禁用页脚。",
+    "应用不包含用户认证与权限控制，任何访客看到的内容完全相同。",
+    "应用展示内容为写死文案，不涉及数据读写，展示结果稳定一致。"
+  ],
+  "confirmation_status": "confirmed"
+}

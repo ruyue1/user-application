@@ -1,0 +1,46 @@
+{
+  "schema_version": "ui-manifest.v3",
+  "confirmation_status": "confirmed",
+  "product_plan_sha256": "b821df1d0d033852c4acd530655e916b3e6c64a1d71ba79049c45298ba114e1c",
+  "pages": [
+    {
+      "pageId": "hello_world_display",
+      "page_key": "HelloWorldDisplay",
+      "preview_path": "/page/hello-world-display",
+      "code_path": "",
+      "status": "pending",
+      "bindings": {
+        "actions": [],
+        "information_items": [
+          {
+            "informationItemId": "hello_world_text",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "page_title_context",
+            "controlIds": []
+          }
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "code_sha256": "",
+        "checks": [
+          {
+            "id": "product-action-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "product-information-bindings",
+            "status": "failed"
+          },
+          {
+            "id": "no-unowned-business-ui",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ]
+}
