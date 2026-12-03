@@ -1,0 +1,139 @@
+{
+  "schema_version": "ui-manifest.v3",
+  "confirmation_status": "confirmed",
+  "product_plan_sha256": "a2c3059f5444853175dbf03ecf2583a58a2da9e1103204c0094504434ee0c4fd",
+  "pages": [
+    {
+      "pageId": "r_and_d_requirement_schedule_review_dashboard",
+      "page_key": "RAndDRequirementScheduleReviewDashboard",
+      "preview_path": "/page/r-and-d-requirement-schedule-review-dashboard",
+      "code_path": "/Users/maomao/Documents/行外开发XcodeAgent/ith/120306/.devagentstudio/ui-design/pages/RAndDRequirementScheduleReviewDashboard/index.tsx",
+      "status": "confirmed",
+      "bindings": {
+        "actions": [
+          {
+            "actionId": "filter",
+            "controlIds": [
+              "filter-control"
+            ]
+          },
+          {
+            "actionId": "reset_filter",
+            "controlIds": [
+              "reset_filter-control"
+            ]
+          },
+          {
+            "actionId": "select_row",
+            "controlIds": [
+              "select_row-control"
+            ],
+            "uiEffect": "在表格下方展示所选需求与当前排期段详情"
+          },
+          {
+            "actionId": "collapse_details",
+            "controlIds": [
+              "collapse_details-control"
+            ],
+            "uiEffect": "收起需求及排期段详情并清除当前选择"
+          }
+        ],
+        "information_items": [
+          {
+            "informationItemId": "app_identity",
+            "controlIds": [
+              "app_identity-display"
+            ]
+          },
+          {
+            "informationItemId": "requirement_count",
+            "controlIds": [
+              "requirement_count-display"
+            ]
+          },
+          {
+            "informationItemId": "segment_count",
+            "controlIds": [
+              "segment_count-display"
+            ]
+          },
+          {
+            "informationItemId": "total_workload",
+            "controlIds": [
+              "total_workload-display"
+            ]
+          },
+          {
+            "informationItemId": "keyword",
+            "controlIds": [
+              "keyword-display"
+            ]
+          },
+          {
+            "informationItemId": "result_summary",
+            "controlIds": [
+              "result_summary-display"
+            ]
+          },
+          {
+            "informationItemId": "segment_requirements",
+            "controlIds": [
+              "segment_requirements-display"
+            ]
+          },
+          {
+            "informationItemId": "segment_assignments",
+            "controlIds": [
+              "segment_assignments-display"
+            ]
+          },
+          {
+            "informationItemId": "segment_schedule",
+            "controlIds": [
+              "segment_schedule-display"
+            ]
+          },
+          {
+            "informationItemId": "requirement_details",
+            "controlIds": [
+              "requirement_details-display"
+            ]
+          },
+          {
+            "informationItemId": "segment_details",
+            "controlIds": [
+              "segment_details-display"
+            ]
+          },
+          {
+            "informationItemId": "viewing_messages",
+            "controlIds": [
+              "viewing_messages-display"
+            ]
+          }
+        ]
+      },
+      "verification": {
+        "status": "passed",
+        "code_sha256": "544bfce6409662fe9c66ba0534b181e9c2501ee6f56c47f7e1e91fa839a11db2",
+        "checks": [
+          {
+            "id": "product-action-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "product-information-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "no-unowned-business-ui",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      "code_sha256": "544bfce6409662fe9c66ba0534b181e9c2501ee6f56c47f7e1e91fa839a11db2",
+      "generation_id": "ui-design-b0f0ad479b8348e881dde02d40567857"
+    }
+  ]
+}
