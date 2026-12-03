@@ -15,5 +15,9 @@ export const PAGE_ROUTES: PageRouteDefinition[] = [
     label: '首页',
   },
   // DEVAGENTSTUDIO_BUSINESS_ROUTES_START
+  {
+    path: "r_and_d_requirement_schedule_review_dashboard",
+    label: "研发需求排期评审台",
+  },
   // DEVAGENTSTUDIO_BUSINESS_ROUTES_END
 ];

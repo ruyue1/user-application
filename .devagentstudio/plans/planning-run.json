@@ -1,0 +1,67 @@
+{
+  "planning_run_id": "planning-ad1ed51a652444f188f5b31eb235a57d",
+  "workflow_run_id": "ec6cf1d5-6a75-4f0a-a44c-d32a48742c66",
+  "thread_id": "a55a4c51-75ea-4930-89e6-a273b6b9fd7a",
+  "revision": 8,
+  "status": "active",
+  "phase": "persisting_pending",
+  "build_execution_scope": {
+    "type": "page",
+    "targetId": "r_and_d_requirement_schedule_review_dashboard"
+  },
+  "input_fingerprint": "762e3aa3b250ca2192b85d084bfb84cf0977c7fd8c9682f424c3a936f21b4fb8",
+  "base_confirmed_plan_digest": null,
+  "required_unit_ids": [
+    "frontend:shell",
+    "page:r_and_d_requirement_schedule_review_dashboard"
+  ],
+  "unit_display_names": {
+    "frontend:shell": "前端应用环境",
+    "page:r_and_d_requirement_schedule_review_dashboard": "研发需求排期评审台页面"
+  },
+  "planning_unit_ids": [
+    "page:r_and_d_requirement_schedule_review_dashboard"
+  ],
+  "global_repair_round": 0,
+  "global_repair_limit": 2,
+  "global_issues": [],
+  "unit_states": {
+    "frontend:shell": {
+      "unit_id": "frontend:shell",
+      "kind": "frontend",
+      "participation": "prerequisite_only",
+      "generation_strategy": "prerequisite_only",
+      "generation_status": "not_required",
+      "generation_round": 1,
+      "attempt_in_round": 0,
+      "total_attempts": 0,
+      "retained_task_ids": [],
+      "reusable_capabilities": [],
+      "latest_candidate_id": null,
+      "candidate_task_count": 0,
+      "current_issues": [],
+      "round_history": [],
+      "expected_identity": null
+    },
+    "page:r_and_d_requirement_schedule_review_dashboard": {
+      "unit_id": "page:r_and_d_requirement_schedule_review_dashboard",
+      "kind": "page",
+      "participation": "generate_only",
+      "generation_strategy": "model",
+      "generation_status": "candidate_ready",
+      "generation_round": 1,
+      "attempt_in_round": 1,
+      "total_attempts": 1,
+      "retained_task_ids": [],
+      "reusable_capabilities": [],
+      "latest_candidate_id": "candidate-b4fcad11ee8e4c75a25a1ca6588987ad",
+      "candidate_task_count": 1,
+      "current_issues": [],
+      "round_history": [],
+      "expected_identity": null
+    }
+  },
+  "started_at": "2026-12-03T07:53:29.280115Z",
+  "updated_at": "2026-12-03T07:54:09.251965Z",
+  "failure": null
+}
