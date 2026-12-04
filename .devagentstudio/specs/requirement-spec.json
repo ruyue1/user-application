@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-12-04T02:39:41.840557+00:00",
+  "summary": "「npm测试」是一个面向 PC 终端的极简展示型应用，目标是在单一页面上只显示系统时间。应用采用侧边导航布局，页头启用、页脚禁用；不启用登录认证，也不涉及权限控制。应用不包含后端 API 与业务实体，页面展示的时间直接取当前系统时间，并持续更新。整体范围仅为一个系统时间展示页面及其查看流程，按需求文档、产品规划、UI 设计（可按需跳过）和技术规划的顺序推进，不直接生成业务代码。",
+  "source_request": "请为新应用「npm测试」完成需求、产品、UI（可跳过）和技术规划。；应用场景：一个简单的页面，页面上只显示系统时间，没有后端api和实体；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。；补充确认：用户角色为已选：普通用户",
+  "app_info": {
+    "name": "npm测试",
+    "summary": "「npm测试」是一个面向 PC 终端的极简展示型应用，目标是在单一页面上只显示系统时间。应用采用侧边导航布局，页头启用、页脚禁用；不启用登录认证，也不涉及权限控制。应用不包含后端 API 与业务实体，页面展示的时间直接取当前系统时间，并持续更新。整体范围仅为一个系统时间展示页面及其查看流程，按需求文档、产品规划、UI 设计（可按需跳过）和技术规划的顺序推进，不直接生成业务代码。",
+    "target": "",
+    "route_root_path": "/page",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "普通用户",
+      "description": "系统时间页面的使用者，仅查看页面展示的系统时间，不再区分其他角色。",
+      "id": "ordinary_user"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "系统时间展示",
+      "description": "应用的核心业务能力：在页面上展示当前系统时间。该模块不管理业务数据，也不依赖后端 API 或业务实体，时间取值为运行终端自身的系统时间；页面打开时展示当前时间，并随时间推进持续更新，页面除系统时间外不展示其他业务内容。该能力由唯一入口页面承载，所有普通用户看到的内容一致，无差异化规则。",
+      "priority": "must",
+      "id": "system_time_display"
+    }
+  ],
+  "pages": [
+    {
+      "name": "系统时间展示页",
+      "path": "/page/system-time-display",
+      "module_id": "system_time_display",
+      "description": "应用的首页与唯一业务页面，用于向普通用户展示当前系统时间。页面处于侧边导航布局中，页头启用、页脚禁用。页面主体仅显示系统时间，进入页面即展示当前时间并随时间持续更新，不提供时间设置、修改或其他业务操作，也不展示其他业务信息；页面不区分用户角色，展示内容对普通用户一致。",
+      "pageId": "system_time_display"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "系统时间查看流程",
+      "steps": [
+        "普通用户在 PC 终端打开「npm测试」应用。",
+        "应用进入系统时间展示页（路径 /），页面在侧边导航与页头布局下加载。",
+        "页面读取运行终端当前的系统时间并显示，页面仅呈现该系统时间。",
+        "系统时间随时间推进在页面上持续更新，普通用户可随时查看最新时间。"
+      ],
+      "id": "system_time_view_flow",
+      "description": "普通用户查看系统时间的完整流程。该流程不涉及登录认证、数据提交或权限校验，仅由页面展示系统时间完成。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "{\"version\":\"1.0\",\"status\":\"completed\",\"generated_at\":\"2025-01-01T00:00:00Z\",\"app_info\":{\"name\":\"npm测试\",\"summary\":\"「npm测试」是一个面向 PC 终端的极简展示型应用，目标是在单一页面上只显示系统时间。应用采用侧边导航布局，页头启用、页脚禁用；不启用登录认证，也不涉及权限控制。应用不包含后端 API 与业务实体，页面展示的时间直接取当前系统时间，并持续更新。整体范围仅为一个系统时间展示页面及其查看流程，按需求文档、产品规划、UI 设计（可按需跳过）和技术规划的顺序推进，不直接生成业务代码。\",\"route_root_path\":\"/\"},\"user_roles\":[{\"id\":\"ordinary_user\",\"name\":\"普通用户\",\"description\":\"系统时间页面的使用者，仅查看页面展示的系统时间，不再区分其他角色。\"}],\"feature_modules\":[{\"id\":\"system_time_display\",\"name\":\"系统时间展示\",\"description\":\"应用的核心业务能力：在页面上展示当前系统时间。该模块不管理业务数据，也不依赖后端 API 或业务实体，时间取值为运行终端自身的系统时间；页面打开时展示当前时间，并随时间推进持续更新，页面除系统时间外不展示其他业务内容。该能力由唯一入口页面承载，所有普通用户看到的内容一致，无差异化规则。\"}],\"pages\":[{\"pageId\":\"system_time_display\",\"name\":\"系统时间展示页\",\"path\":\"/\",\"module_id\":\"system_time_display\",\"description\":\"应用的首页与唯一业务页面，用于向普通用户展示当前系统时间。页面处于侧边导航布局中，页头启用、页脚禁用。页面主体仅显示系统时间，进入页面即展示当前时间并随时间持续更新，不提供时间设置、修改或其他业务操作，也不展示其他业务信息；页面不区分用户角色，展示内容对普通用户一致。\"}],\"business_flows\":[{\"id\":\"system_time_view_flow\",\"name\":\"系统时间查看流程\",\"description\":\"普通用户查看系统时间的完整流程。该流程不涉及登录认证、数据提交或权限校验，仅由页面展示系统时间完成。\",\"steps\":[\"普通用户在 PC 终端打开「npm测试」应用。\",\"应用进入系统时间展示页（路径 /），页面在侧边导航与页头布局下加载。\",\"页面读取运行终端当前的系统时间并显示，页面仅呈现该系统时间。\",\"系统时间随时间推进在页面上持续更新，普通用户可随时查看最新时间。\"]}],\"authentication_requirements\":{\"enabled\":false,\"sourceRefs\":[]},\"authorization_requirements\":{\"restrictedPages\":[],\"restrictedOperations\":[]}}",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}
