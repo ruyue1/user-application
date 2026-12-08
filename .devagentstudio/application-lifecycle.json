@@ -1,0 +1,27 @@
+{
+  "application": {
+    "id": "1796704707439-gi2f8e",
+    "name": "欢迎页"
+  },
+  "updatedAt": "2026-12-08T07:38:04.963278Z",
+  "revision": 1,
+  "developmentArtifacts": {
+    "pages": {},
+    "entities": {},
+    "endpoints": {},
+    "outOfScope": []
+  },
+  "activeRunId": null,
+  "activeExecutions": {},
+  "resourceLocks": {
+    "application": null,
+    "pages": {},
+    "apiContracts": {},
+    "endpoints": {},
+    "dataSources": {}
+  },
+  "pendingRevisionImpact": null,
+  "activeFormalRevision": null,
+  "error": null,
+  "extensions": {}
+}

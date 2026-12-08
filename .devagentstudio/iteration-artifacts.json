@@ -1,0 +1,14 @@
+{
+  "rounds": [
+    {
+      "branch": "v_oo_1",
+      "designedPageIds": [
+        "welcome_greeting_page"
+      ],
+      "plannedPageIds": [
+        "welcome_greeting_page"
+      ]
+    }
+  ],
+  "schemaVersion": 2
+}

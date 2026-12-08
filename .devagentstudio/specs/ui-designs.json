@@ -1,0 +1,45 @@
+{
+  "schema_version": "ui-manifest.v3",
+  "confirmation_status": "confirmed",
+  "product_plan_sha256": "c1923c1f829fea624e9f5347869a33344351292c39a883a709fb4908f71c4af1",
+  "pages": [
+    {
+      "pageId": "welcome_greeting_page",
+      "page_key": "WelcomeGreetingPage",
+      "preview_path": "/page/welcome-greeting-page",
+      "code_path": "/Users/maomao/Documents/行外开发XcodeAgent/ith/120802/.devagentstudio/ui-design/pages/WelcomeGreetingPage/index.tsx",
+      "status": "confirmed",
+      "bindings": {
+        "actions": [],
+        "information_items": [
+          {
+            "informationItemId": "greeting_text",
+            "controlIds": [
+              "greeting_text-display"
+            ]
+          }
+        ]
+      },
+      "verification": {
+        "status": "passed",
+        "code_sha256": "61ed1841d8e92da66c9019f725d1c2f9ec93f72b7b9caca2bf30162da1fc248c",
+        "checks": [
+          {
+            "id": "product-action-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "product-information-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "no-unowned-business-ui",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      "code_sha256": "61ed1841d8e92da66c9019f725d1c2f9ec93f72b7b9caca2bf30162da1fc248c"
+    }
+  ]
+}
