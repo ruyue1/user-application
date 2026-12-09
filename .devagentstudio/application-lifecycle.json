@@ -1,0 +1,27 @@
+{
+  "application": {
+    "id": "1796779122943-qtuv2k",
+    "name": "欢迎页"
+  },
+  "updatedAt": "2026-12-09T01:33:00.592593Z",
+  "revision": 1,
+  "developmentArtifacts": {
+    "pages": {},
+    "entities": {},
+    "endpoints": {},
+    "outOfScope": []
+  },
+  "activeRunId": null,
+  "activeExecutions": {},
+  "resourceLocks": {
+    "application": null,
+    "pages": {},
+    "apiContracts": {},
+    "endpoints": {},
+    "dataSources": {}
+  },
+  "pendingRevisionImpact": null,
+  "activeFormalRevision": null,
+  "error": null,
+  "extensions": {}
+}

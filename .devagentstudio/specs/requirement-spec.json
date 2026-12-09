@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-12-09T01:33:08.652409+00:00",
+  "summary": "一个面向 PC 终端的前端展示应用。应用提供一个页面，页面通过接口获取字符串“中午好！”，并在前端为该页面展示该字符串。应用采用侧边导航布局，启用页头、禁用页脚，使用数据库作为数据源，不启用认证，也不涉及权限控制。",
+  "source_request": "请为新应用「欢迎页」完成需求、产品、UI（可跳过）和技术规划。；应用场景：实现一个前端页面，页面上一个接口返回字符串“中午好！”，前端展示这个字符串；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。",
+  "app_info": {
+    "name": "欢迎页",
+    "summary": "一个面向 PC 终端的前端展示应用。应用提供一个页面，页面通过接口获取字符串“中午好！”，并在前端为该页面展示该字符串。应用采用侧边导航布局，启用页头、禁用页脚，使用数据库作为数据源，不启用认证，也不涉及权限控制。",
+    "target": "",
+    "route_root_path": "/page",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "业务用户",
+      "description": "访问欢迎页并查看接口返回的问候字符串的终端使用者。",
+      "id": "business_user"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "问候展示",
+      "description": "负责向页面提供问候字符串并在前端展示。模块管理一个问候文本信息，其内容由接口返回的字符串“中午好！”提供；页面展示时需调用该接口并以返回值作为展示内容，不在前端写死文本。该模块仅包含展示能力，不涉及问候内容的增删改维护。",
+      "priority": "must",
+      "id": "greeting_display_management"
+    }
+  ],
+  "pages": [
+    {
+      "name": "欢迎页",
+      "path": "/page/greeting-display-home",
+      "module_id": "greeting_display_management",
+      "description": "应用首页，采用侧边导航布局，启用页头、禁用页脚。页面在进入时调用获取问候字符串的接口，并将接口返回的字符串“中午好！”展示在页面内容区域；页面为只读展示，不提供编辑操作。",
+      "pageId": "greeting_display_home"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "问候字符串展示流程",
+      "steps": [
+        "用户通过侧边导航进入欢迎页。",
+        "页面调用获取问候字符串的接口。",
+        "接口返回字符串“中午好！”。",
+        "页面将该字符串展示在内容区域，供用户查看。"
+      ],
+      "id": "greeting_display_flow",
+      "description": "用户打开欢迎页后，页面从接口获取问候字符串并展示的只读流程。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "{\"version\": \"1.0\", \"status\": \"draft\", \"generated_at\": \"2025-06-01T00:00:00Z\", \"app_info\": {\"name\": \"欢迎页\", \"summary\": \"一个面向 PC 终端的前端展示应用。应用提供一个页面，页面通过接口获取字符串“中午好！”，并在前端为该页面展示该字符串。应用采用侧边导航布局，启用页头、禁用页脚，使用数据库作为数据源，不启用认证，也不涉及权限控制。\", \"route_root_path\": \"/\"}, \"user_roles\": [{\"id\": \"business_user\", \"name\": \"业务用户\", \"description\": \"访问欢迎页并查看接口返回的问候字符串的终端使用者。\"}], \"feature_modules\": [{\"id\": \"greeting_display_management\", \"name\": \"问候展示\", \"description\": \"负责向页面提供问候字符串并在前端展示。模块管理一个问候文本信息，其内容由接口返回的字符串“中午好！”提供；页面展示时需调用该接口并以返回值作为展示内容，不在前端写死文本。该模块仅包含展示能力，不涉及问候内容的增删改维护。\"}], \"pages\": [{\"pageId\": \"greeting_display_home\", \"name\": \"欢迎页\", \"path\": \"/\", \"module_id\": \"greeting_display_management\", \"description\": \"应用首页，采用侧边导航布局，启用页头、禁用页脚。页面在进入时调用获取问候字符串的接口，并将接口返回的字符串“中午好！”展示在页面内容区域；页面为只读展示，不提供编辑操作。\"}], \"business_flows\": [{\"id\": \"greeting_display_flow\", \"name\": \"问候字符串展示流程\", \"description\": \"用户打开欢迎页后，页面从接口获取问候字符串并展示的只读流程。\", \"steps\": [\"用户通过侧边导航进入欢迎页。\", \"页面调用获取问候字符串的接口。\", \"接口返回字符串“中午好！”。\", \"页面将该字符串展示在内容区域，供用户查看。\"]}], \"authentication_requirements\": {\"enabled\": false, \"sourceRefs\": []}, \"authorization_requirements\": {\"restrictedPages\": [], \"restrictedOperations\": []}, \"deleted_pages\": []}",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-v4.1-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}

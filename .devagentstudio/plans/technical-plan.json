@@ -1,0 +1,88 @@
+{
+  "artifact_type": "technical-plan",
+  "architecture": {
+    "frontend": "基于单页应用生成页面、路由和 API 客户端。",
+    "backend": "后端技术栈固定为 Java8 + Springboot，提供真实 HTTP API、资源接口和业务契约实现。",
+    "data": "数据库固定使用 MySQL8，缓存固定使用 Redis。"
+  },
+  "entities": [],
+  "api_contracts": [
+    {
+      "id": "greeting",
+      "name": "问候",
+      "base_path": "/api/greeting",
+      "authentication": {
+        "required": false
+      },
+      "schemas": {
+        "GreetingResponse": {
+          "type": "object",
+          "properties": {
+            "greetingText": {
+              "type": "string",
+              "description": "欢迎页展示的问候字符串，固定返回“中午好！”"
+            }
+          },
+          "required": []
+        }
+      },
+      "endpoints": [
+        {
+          "id": "greeting.getGreeting",
+          "name": "获取问候语",
+          "method": "GET",
+          "path": "/api/greeting",
+          "summary": "读取欢迎页展示的问候字符串，返回“中午好！”，供页面无操作直接展示。",
+          "parameters": [],
+          "request_schema_ref": null,
+          "response_schema_ref": "GreetingResponse",
+          "error_codes": [
+            "INTERNAL_ERROR"
+          ],
+          "authentication": {
+            "required": false
+          }
+        }
+      ],
+      "entity_ids": []
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "greeting_display_home",
+      "references": {
+        "endpoint_dependencies": [
+          {
+            "endpoint_id": "greeting.getGreeting",
+            "usage": "读取欢迎页展示的问候字符串，将返回值直接展示在页面内容区域",
+            "trigger": "页面初始加载时调用，用于渲染问候内容",
+            "required_for_initial_load": true
+          }
+        ],
+        "action_implementations": []
+      }
+    }
+  ],
+  "authorization_manifest": {
+    "schema_version": "authorization-manifest.v3",
+    "resources": [],
+    "bindings": {
+      "pages": [],
+      "actions": [],
+      "endpoints": []
+    },
+    "systemAuthorization": {
+      "adminRoleSeedKey": "",
+      "managementResourceKey": ""
+    },
+    "defaultRoleAuthorization": {
+      "roles": [],
+      "roleResourceGrants": []
+    },
+    "fingerprint": "sha256:322b4621177476bce45b77aeec3acf6bf4bb9ae05e952dcb8e69b82efbb03adc"
+  },
+  "sourceConfigRevision": 2,
+  "product_plan_sha256": "929d860ccf43eca2d9f559a054ae853b7c3599f48ff03cc56714b589df64a265",
+  "ui_designs_sha256": "4d884fe2bab7cf1c30dba22c338965ad475f1a2941395085dbaca50025915901",
+  "confirmation_status": "confirmed"
+}

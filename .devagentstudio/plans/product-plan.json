@@ -1,0 +1,64 @@
+{
+  "schema_version": "product-plan.v5",
+  "version": "0.1.0",
+  "generated_at": "2026-12-09T01:33:17.096942+00:00",
+  "requirement_spec_sha256": "4997c773232e11b261deaaf4d71c9d51d30b2d918a751360c0810c757a0e6cae",
+  "app": {
+    "name": "欢迎页",
+    "summary": "一个面向 PC 终端的前端展示应用。应用提供一个页面，页面通过接口获取字符串“中午好！”，并在前端为该页面展示该字符串。应用采用侧边导航布局，启用页头、禁用页脚，使用数据库作为数据源，不启用认证，也不涉及权限控制。"
+  },
+  "business_flows": [
+    {
+      "name": "问候字符串展示流程",
+      "steps": [
+        "用户通过侧边导航进入欢迎页。",
+        "页面调用获取问候字符串的接口。",
+        "接口返回字符串“中午好！”。",
+        "页面将该字符串展示在内容区域，供用户查看。"
+      ],
+      "id": "greeting_display_flow",
+      "description": "用户打开欢迎页后，页面从接口获取问候字符串并展示的只读流程。"
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "greeting_display_home",
+      "name": "欢迎页",
+      "path": "/page/greeting-display-home",
+      "module_id": "greeting_display_management",
+      "description": "应用首页，采用侧边导航布局，启用页头、禁用页脚。页面在进入时调用获取问候字符串的接口，并将接口返回的字符串“中午好！”展示在页面内容区域；页面为只读展示，不提供编辑操作。",
+      "goal": "在用户进入欢迎页后，向用户清晰展示由接口返回的问候字符串“中午好！”，作为应用的默认落地内容。",
+      "information_items": [
+        {
+          "itemId": "greeting_text",
+          "label": "问候内容",
+          "description": "页面内容区域展示的问候字符串，取值为接口返回的“中午好！”，用户无需任何操作即可阅读。"
+        },
+        {
+          "itemId": "page_title",
+          "label": "页面标题",
+          "description": "标识当前所处页面为欢迎页，帮助用户确认所在位置。"
+        }
+      ],
+      "actions": [],
+      "navigation_targets": [],
+      "acceptance_criteria": [
+        "用户通过侧边导航或直接访问 /page/greeting-display-home 进入欢迎页，页面正常呈现且带有页头、无页脚。",
+        "页面内容区域展示的问候字符串为接口返回的“中午好！”，与接口返回值保持一致。",
+        "页面仅提供只读展示，不出现任何编辑、保存或删除问候内容的入口。"
+      ],
+      "_change_status": "added"
+    }
+  ],
+  "authorizationTargets": {
+    "pageRules": [],
+    "operationRules": []
+  },
+  "product_acceptance_criteria": [
+    "应用可在 PC 终端访问，采用侧边导航布局，包含欢迎页一个页面，页头启用、页脚不启用。",
+    "用户进入欢迎页后，页面通过接口获取问候字符串，并在内容区域展示“中午好！”，展示内容与接口返回一致。",
+    "欢迎页为只读展示页面，不提供对问候内容的任何维护操作。",
+    "应用不启用认证与权限控制，任何访问者均可直接查看欢迎页的问候内容。"
+  ],
+  "confirmation_status": "confirmed"
+}
