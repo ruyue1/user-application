@@ -1,0 +1,50 @@
+{
+  "schema_version": "ui-manifest.v3",
+  "confirmation_status": "confirmed",
+  "product_plan_sha256": "ec86ae22b11c1a52c84e48fe3e4ae805492aac816d125c8a2d7729c7dd95cafe",
+  "pages": [
+    {
+      "pageId": "greeting_display_page",
+      "page_key": "GreetingDisplayPage",
+      "preview_path": "/page/greeting-display-page",
+      "code_path": "",
+      "status": "pending",
+      "bindings": {
+        "actions": [],
+        "information_items": [
+          {
+            "informationItemId": "greeting_display_page-greeting-text",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "greeting_display_page-greeting-state",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "greeting_display_page-app-frame",
+            "controlIds": []
+          }
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "code_sha256": "",
+        "checks": [
+          {
+            "id": "product-action-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "product-information-bindings",
+            "status": "failed"
+          },
+          {
+            "id": "no-unowned-business-ui",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ]
+}

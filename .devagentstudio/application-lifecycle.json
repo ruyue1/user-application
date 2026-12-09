@@ -1,0 +1,27 @@
+{
+  "application": {
+    "id": "1796779980620-mfbabj",
+    "name": "欢迎页"
+  },
+  "updatedAt": "2026-12-09T01:35:26.334265Z",
+  "revision": 1,
+  "developmentArtifacts": {
+    "pages": {},
+    "entities": {},
+    "endpoints": {},
+    "outOfScope": []
+  },
+  "activeRunId": null,
+  "activeExecutions": {},
+  "resourceLocks": {
+    "application": null,
+    "pages": {},
+    "apiContracts": {},
+    "endpoints": {},
+    "dataSources": {}
+  },
+  "pendingRevisionImpact": null,
+  "activeFormalRevision": null,
+  "error": null,
+  "extensions": {}
+}
