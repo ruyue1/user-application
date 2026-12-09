@@ -1,0 +1,75 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-12-09T01:48:32.603685+00:00",
+  "summary": "「欢迎页」是一个最小验证型欢迎应用，目标终端为 PC，采用侧边导航布局（启用页头、禁用页脚），数据源类型为 database，不启用认证。应用仅包含一个前端页面，页面作为应用首页，调用后端接口获取字符串「中午好！」并在页面中展示该字符串，用于验证前后端接口连通与字符串渲染的最小可运行能力。任何访问者均可打开该页面查看接口返回内容，不涉及权限控制。",
+  "source_request": "请为新应用「欢迎页」完成需求、产品、UI（可跳过）和技术规划。；应用场景：实现一个前端页面，页面上一个接口返回字符串“中午好！”，前端展示这个字符串；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。；补充确认：角色与范围为已选：仅访客用户，单页展示；应用目标为已选：最小验证型欢迎应用",
+  "app_info": {
+    "name": "欢迎页",
+    "summary": "「欢迎页」是一个最小验证型欢迎应用，目标终端为 PC，采用侧边导航布局（启用页头、禁用页脚），数据源类型为 database，不启用认证。应用仅包含一个前端页面，页面作为应用首页，调用后端接口获取字符串「中午好！」并在页面中展示该字符串，用于验证前后端接口连通与字符串渲染的最小可运行能力。任何访问者均可打开该页面查看接口返回内容，不涉及权限控制。",
+    "target": "",
+    "route_root_path": "/page",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "访客用户",
+      "description": "未登录的访问者，可打开应用首页查看接口返回的「中午好！」字符串。",
+      "id": "visitor"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "欢迎问候展示",
+      "description": "负责在应用首页调用后端接口获取问候字符串「中午好！」并展示给访问者。该模块管理问候字符串的获取与前端渲染，包含一次接口调用与一次结果展示操作；接口返回字符串后由页面原样呈现。模块不涉及登录校验、权限控制、数据编辑或多页面跳转，仅服务于前后端接口连通与字符串渲染的最小验证目标。",
+      "priority": "must",
+      "id": "welcome_greeting_display_management"
+    }
+  ],
+  "pages": [
+    {
+      "name": "欢迎页",
+      "path": "/page/welcome-greeting-display-home",
+      "module_id": "welcome_greeting_display_management",
+      "description": "应用首页与唯一业务页面。页面加载时调用后端接口获取字符串「中午好！」，并在页面中展示该字符串，供任何访问者直接查看。页面采用侧边导航布局，页头启用、页脚禁用，面向 PC 终端展示，不提供字符串编辑、保存或其他业务操作。",
+      "pageId": "welcome_greeting_display_home"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "欢迎问候获取与展示流程",
+      "steps": [
+        "访问者在 PC 浏览器中打开应用首页「欢迎页」",
+        "页面向前端所依赖的后端接口发起请求，获取问候字符串",
+        "后端接口返回字符串「中午好！」",
+        "页面将返回的字符串展示给访问者，完成接口连通与字符串渲染的验证"
+      ],
+      "id": "welcome_greeting_fetch_and_display",
+      "description": "访问者在应用首页触发并查看接口返回的问候字符串，用于验证前后端接口连通与字符串渲染。流程不含登录、权限校验或数据写入。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "{\"version\":\"1.0\",\"status\":\"draft\",\"generated_at\":\"2025-01-01T00:00:00Z\",\"app_info\":{\"name\":\"欢迎页\",\"summary\":\"「欢迎页」是一个最小验证型欢迎应用，目标终端为 PC，采用侧边导航布局（启用页头、禁用页脚），数据源类型为 database，不启用认证。应用仅包含一个前端页面，页面作为应用首页，调用后端接口获取字符串「中午好！」并在页面中展示该字符串，用于验证前后端接口连通与字符串渲染的最小可运行能力。任何访问者均可打开该页面查看接口返回内容，不涉及权限控制。\",\"route_root_path\":\"/\"},\"user_roles\":[{\"id\":\"visitor\",\"name\":\"访客用户\",\"description\":\"未登录的访问者，可打开应用首页查看接口返回的「中午好！」字符串。\"}],\"feature_modules\":[{\"id\":\"welcome_greeting_display_management\",\"name\":\"欢迎问候展示\",\"description\":\"负责在应用首页调用后端接口获取问候字符串「中午好！」并展示给访问者。该模块管理问候字符串的获取与前端渲染，包含一次接口调用与一次结果展示操作；接口返回字符串后由页面原样呈现。模块不涉及登录校验、权限控制、数据编辑或多页面跳转，仅服务于前后端接口连通与字符串渲染的最小验证目标。\"}],\"pages\":[{\"pageId\":\"welcome_greeting_display_home\",\"name\":\"欢迎页\",\"path\":\"/\",\"module_id\":\"welcome_greeting_display_management\",\"description\":\"应用首页与唯一业务页面。页面加载时调用后端接口获取字符串「中午好！」，并在页面中展示该字符串，供任何访问者直接查看。页面采用侧边导航布局，页头启用、页脚禁用，面向 PC 终端展示，不提供字符串编辑、保存或其他业务操作。\"}],\"business_flows\":[{\"id\":\"welcome_greeting_fetch_and_display\",\"name\":\"欢迎问候获取与展示流程\",\"description\":\"访问者在应用首页触发并查看接口返回的问候字符串，用于验证前后端接口连通与字符串渲染。流程不含登录、权限校验或数据写入。\",\"steps\":[\"访问者在 PC 浏览器中打开应用首页「欢迎页」\",\"页面向前端所依赖的后端接口发起请求，获取问候字符串\",\"后端接口返回字符串「中午好！」\",\"页面将返回的字符串展示给访问者，完成接口连通与字符串渲染的验证\"]}],\"authentication_requirements\":{\"enabled\":false,\"sourceRefs\":[]},\"authorization_requirements\":{\"restrictedPages\":[],\"restrictedOperations\":[]},\"deleted_pages\":[]}",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-v4.1-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}
