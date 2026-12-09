@@ -1,0 +1,60 @@
+{
+  "schema_version": "product-plan.v5",
+  "version": "0.1.0",
+  "generated_at": "2026-12-09T02:10:55.704579+00:00",
+  "requirement_spec_sha256": "5a89b858d7f750e3770745f5b1c04c2916122acf756fdf34474faf834861c608",
+  "app": {
+    "name": "简单测试",
+    "summary": "「简单测试」是一个面向 PC 终端的单页应用，仅提供系统时间展示能力。应用使用 side 导航布局，页头启用、页脚禁用；主页面直接展示当前系统时间并随时间自动更新，不涉及后端接口、业务实体与数据存储，也不启用登录认证与权限控制。"
+  },
+  "business_flows": [
+    {
+      "name": "查看系统时间流程",
+      "steps": [
+        "访客用户在 PC 终端打开「简单测试」应用，进入系统时间展示页。",
+        "系统时间展示页在主页面区域呈现当前系统时间。",
+        "页面随时间自动更新展示的系统时间，访客用户可随时查看最新时间。"
+      ],
+      "id": "view_system_time",
+      "description": "访客用户查看系统当前时间的业务流程。该流程不依赖登录、后端接口或业务实体数据，页面打开即可完成查看。"
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "system_time_display",
+      "name": "系统时间展示页",
+      "path": "/page/system-time-display",
+      "module_id": "system_time_display_management",
+      "description": "应用的主页面，用于展示当前系统时间。页面加载后直接呈现系统当前时间并随时间自动更新，供访客用户随时查看；页面不提供数据录入、编辑、删除等业务操作，也不展示业务实体数据。页面面向 PC 终端，采用 side 导航布局，页头启用、页脚禁用。",
+      "goal": "让访客用户打开应用后直接查看系统当前时间，并随系统时间变化持续获得最新时间展示。",
+      "information_items": [
+        {
+          "itemId": "current_system_time",
+          "label": "当前系统时间",
+          "description": "页面展示系统当前时间，并随时间自动更新，供访客用户随时查看最新时间。"
+        }
+      ],
+      "actions": [],
+      "navigation_targets": [],
+      "acceptance_criteria": [
+        "访客用户无需登录即可访问系统时间展示页。",
+        "页面加载后直接呈现当前系统时间。",
+        "页面展示的系统时间随时间自动更新，访客用户可随时查看最新时间。",
+        "页面不提供数据录入、编辑、删除等业务操作，也不展示业务实体数据。",
+        "页面在 PC 终端以 side 导航布局呈现，页头启用、页脚禁用。"
+      ],
+      "_change_status": "added"
+    }
+  ],
+  "authorizationTargets": {
+    "pageRules": [],
+    "operationRules": []
+  },
+  "product_acceptance_criteria": [
+    "访客用户无需登录即可打开「简单测试」应用并进入系统时间展示页。",
+    "应用仅包含系统时间展示页，主页面持续展示并自动更新系统当前时间。",
+    "应用不提供业务实体数据管理能力，不产生业务数据录入、编辑或删除等变更。",
+    "应用面向 PC 终端，采用 side 导航布局，页头启用、页脚禁用。"
+  ],
+  "confirmation_status": "confirmed"
+}

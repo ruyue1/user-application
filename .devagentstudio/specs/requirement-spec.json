@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-12-09T02:10:46.012906+00:00",
+  "summary": "「简单测试」是一个面向 PC 终端的单页应用，仅提供系统时间展示能力。应用使用 side 导航布局，页头启用、页脚禁用；主页面直接展示当前系统时间并随时间自动更新，不涉及后端接口、业务实体与数据存储，也不启用登录认证与权限控制。",
+  "source_request": "请为新应用「简单测试」完成需求、产品、UI（可跳过）和技术规划。；应用场景：一个页面，页面显示系统时间，没有后端接口和实体；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。",
+  "app_info": {
+    "name": "简单测试",
+    "summary": "「简单测试」是一个面向 PC 终端的单页应用，仅提供系统时间展示能力。应用使用 side 导航布局，页头启用、页脚禁用；主页面直接展示当前系统时间并随时间自动更新，不涉及后端接口、业务实体与数据存储，也不启用登录认证与权限控制。",
+    "target": "",
+    "route_root_path": "/page",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "访客用户",
+      "description": "打开并浏览「简单测试」应用主页面，查看当前系统时间的业务参与者。应用未启用认证，访客用户无需登录即可访问时间展示页面。",
+      "id": "visitor_user"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "系统时间展示管理",
+      "description": "该模块负责系统时间展示能力：在主页面呈现当前系统时间，并随时间自动更新，使展示内容始终反映系统当前时间。模块不管理任何业务实体，不涉及后端接口、数据录入、修改、删除或持久化，也不包含除时间展示外的其他业务操作。展示结果仅用于查看，不产生业务数据变更。",
+      "priority": "must",
+      "id": "system_time_display_management"
+    }
+  ],
+  "pages": [
+    {
+      "name": "系统时间展示页",
+      "path": "/page/system-time-display",
+      "module_id": "system_time_display_management",
+      "description": "应用的主页面，用于展示当前系统时间。页面加载后直接呈现系统当前时间并随时间自动更新，供访客用户随时查看；页面不提供数据录入、编辑、删除等业务操作，也不展示业务实体数据。页面面向 PC 终端，采用 side 导航布局，页头启用、页脚禁用。",
+      "pageId": "system_time_display"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "查看系统时间流程",
+      "steps": [
+        "访客用户在 PC 终端打开「简单测试」应用，进入系统时间展示页。",
+        "系统时间展示页在主页面区域呈现当前系统时间。",
+        "页面随时间自动更新展示的系统时间，访客用户可随时查看最新时间。"
+      ],
+      "id": "view_system_time",
+      "description": "访客用户查看系统当前时间的业务流程。该流程不依赖登录、后端接口或业务实体数据，页面打开即可完成查看。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "{\"version\":\"1.0\",\"status\":\"completed\",\"generated_at\":\"2025-06-18T00:00:00Z\",\"app_info\":{\"name\":\"简单测试\",\"summary\":\"「简单测试」是一个面向 PC 终端的单页应用，仅提供系统时间展示能力。应用使用 side 导航布局，页头启用、页脚禁用；主页面直接展示当前系统时间并随时间自动更新，不涉及后端接口、业务实体与数据存储，也不启用登录认证与权限控制。\",\"route_root_path\":\"/\"},\"user_roles\":[{\"id\":\"visitor_user\",\"name\":\"访客用户\",\"description\":\"打开并浏览「简单测试」应用主页面，查看当前系统时间的业务参与者。应用未启用认证，访客用户无需登录即可访问时间展示页面。\"}],\"feature_modules\":[{\"id\":\"system_time_display_management\",\"name\":\"系统时间展示管理\",\"description\":\"该模块负责系统时间展示能力：在主页面呈现当前系统时间，并随时间自动更新，使展示内容始终反映系统当前时间。模块不管理任何业务实体，不涉及后端接口、数据录入、修改、删除或持久化，也不包含除时间展示外的其他业务操作。展示结果仅用于查看，不产生业务数据变更。\"}],\"pages\":[{\"pageId\":\"system_time_display\",\"name\":\"系统时间展示页\",\"path\":\"/\",\"module_id\":\"system_time_display_management\",\"description\":\"应用的主页面，用于展示当前系统时间。页面加载后直接呈现系统当前时间并随时间自动更新，供访客用户随时查看；页面不提供数据录入、编辑、删除等业务操作，也不展示业务实体数据。页面面向 PC 终端，采用 side 导航布局，页头启用、页脚禁用。\"}],\"business_flows\":[{\"id\":\"view_system_time\",\"name\":\"查看系统时间流程\",\"description\":\"访客用户查看系统当前时间的业务流程。该流程不依赖登录、后端接口或业务实体数据，页面打开即可完成查看。\",\"steps\":[\"访客用户在 PC 终端打开「简单测试」应用，进入系统时间展示页。\",\"系统时间展示页在主页面区域呈现当前系统时间。\",\"页面随时间自动更新展示的系统时间，访客用户可随时查看最新时间。\"]}],\"authentication_requirements\":{\"enabled\":false,\"sourceRefs\":[]},\"authorization_requirements\":{\"restrictedPages\":[],\"restrictedOperations\":[]}}",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}
