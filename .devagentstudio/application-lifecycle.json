@@ -3,8 +3,8 @@
     "id": "1796780126363-7j09i5",
     "name": "欢迎页"
   },
-  "updatedAt": "2026-12-09T06:04:15.366351Z",
-  "revision": 48,
+  "updatedAt": "2026-12-09T06:12:23.077929Z",
+  "revision": 68,
   "developmentArtifacts": {
     "pages": {
       "welcome_greeting_display_home": {
@@ -13,7 +13,7 @@
         "completedRunId": "79b1df01-c0d9-42d5-ae26-8410ef5ab5a2",
         "completedThreadId": "26745542-fb5a-44b2-9da3-76d1512a63e5",
         "completedBranchName": "v1_0",
-        "lastCompletedRunId": "01f9cdb9-67fd-46b0-9827-f114ff1aad72",
+        "lastCompletedRunId": "4402f321-2d85-4752-80f6-201121c4fa5a",
         "lastCompletedThreadId": "27e4076e-1a8a-4608-ae11-31e903817814",
         "changeStatus": "unchanged",
         "changeReason": null,
@@ -24,71 +24,232 @@
     "endpoints": {},
     "outOfScope": []
   },
-  "activeRunId": "01f9cdb9-67fd-46b0-9827-f114ff1aad72",
+  "activeRunId": "ccec7022-101c-481e-af60-4547754bc449",
   "activeExecutions": {
-    "01f9cdb9-67fd-46b0-9827-f114ff1aad72": {
+    "ccec7022-101c-481e-af60-4547754bc449": {
       "scope": "page",
       "targetId": "welcome_greeting_display_home",
       "pageId": "welcome_greeting_display_home",
       "threadId": "27e4076e-1a8a-4608-ae11-31e903817814",
-      "ownerSessionId": "cb4d04cf-c3e9-4c0f-8f7d-cdaf36dbff3f",
-      "runId": "01f9cdb9-67fd-46b0-9827-f114ff1aad72",
-      "phase": "test_phase_confirmation",
+      "ownerSessionId": "872d21cc-ea1f-464e-a140-eff1c64dcb17",
+      "runId": "ccec7022-101c-481e-af60-4547754bc449",
+      "phase": "acceptance",
       "status": "awaiting_user",
       "resourceKeys": [
         "page:welcome_greeting_display_home"
       ],
-      "developmentPurpose": "revision",
-      "developmentTarget": {
-        "type": "page",
-        "entityId": null,
-        "pageId": "welcome_greeting_display_home",
-        "apiContractId": null,
-        "endpointId": null
-      },
+      "developmentPurpose": null,
+      "developmentTarget": null,
       "pendingInteraction": {
-        "id": "interaction-df640de335a1057b5609af8c",
-        "type": "test_phase_confirmation",
-        "basedOnRevision": 48,
+        "id": "interaction-1cba5bdde778f9b650bb7676",
+        "type": "page_acceptance",
+        "basedOnRevision": 68,
         "payload": {
-          "mode": "test_phase_confirmation",
-          "status": "requires_user_input",
-          "message": "代码生成与 Build 已完成，单元测试已跳过，确认后将进入测试阶段，执行测试与失败修复。",
-          "testEntryGate": {
-            "allowed": true,
-            "total": 1,
-            "completed": 1,
-            "pending": 0,
-            "inProgress": 0,
-            "blockers": [],
-            "reason": null
-          },
-          "testTarget": {
-            "type": "page",
-            "id": "welcome_greeting_display_home",
-            "label": "欢迎页"
-          },
-          "questions": []
+          "mode": "page_acceptance",
+          "message": "项目已通过集成测试并启动预览，请用户验收。",
+          "previewUrl": "http://127.0.0.1:3000",
+          "testSummary": {
+            "version": "0.1.0",
+            "generated_at": "2026-12-09T06:07:13.028671+00:00",
+            "passed": true,
+            "checks": [
+              {
+                "id": "frontend_install",
+                "name": "前端依赖安装检查",
+                "layer": "frontend",
+                "language": "typescript",
+                "passed": true,
+                "skipped": false,
+                "required": true,
+                "command": "/Users/maomao/.nvm/versions/node/v22.23.1/bin/pnpm install",
+                "evidence": "Node v22.23.1 (NVM_BIN) /Users/maomao/.nvm/versions/node/v22.23.1/bin/node\n命令执行通过：/Users/maomao/.nvm/versions/node/v22.23.1/bin/pnpm install",
+                "failure_category": null,
+                "execution": {
+                  "tool": "subprocess",
+                  "argv": [
+                    "/Users/maomao/.nvm/versions/node/v22.23.1/bin/pnpm",
+                    "install"
+                  ],
+                  "cwd": "frontend",
+                  "returncode": 0,
+                  "timed_out": false,
+                  "error": null,
+                  "started_at": "2026-12-09T06:07:05.265257+00:00",
+                  "finished_at": "2026-12-09T06:07:06.234444+00:00",
+                  "stdout_log": "/Users/maomao/Documents/行外开发XcodeAgent/ith/120903/.devagentstudio/runtime/tests/frontend_install/stdout.log",
+                  "stderr_log": "/Users/maomao/Documents/行外开发XcodeAgent/ith/120903/.devagentstudio/runtime/tests/frontend_install/stderr.log",
+                  "stdout_log_virtual": "/.devagentstudio/runtime/tests/frontend_install/stdout.log",
+                  "stderr_log_virtual": "/.devagentstudio/runtime/tests/frontend_install/stderr.log",
+                  "stdout_tail": "Already up to date\nDone in 234ms using pnpm v11.9.0\n",
+                  "stderr_tail": "",
+                  "nodeRuntime": {
+                    "path": "/Users/maomao/.nvm/versions/node/v22.23.1/bin/node",
+                    "version": "v22.23.1",
+                    "source": "NVM_BIN"
+                  }
+                }
+              },
+              {
+                "id": "frontend_build",
+                "name": "前端构建检查",
+                "layer": "frontend",
+                "language": "typescript",
+                "passed": true,
+                "skipped": false,
+                "required": true,
+                "command": "/Users/maomao/.nvm/versions/node/v22.23.1/bin/pnpm run build",
+                "evidence": "Node v22.23.1 (NVM_BIN) /Users/maomao/.nvm/versions/node/v22.23.1/bin/node\n命令执行通过：/Users/maomao/.nvm/versions/node/v22.23.1/bin/pnpm run build",
+                "failure_category": null,
+                "execution": {
+                  "tool": "subprocess",
+                  "argv": [
+                    "/Users/maomao/.nvm/versions/node/v22.23.1/bin/pnpm",
+                    "run",
+                    "build"
+                  ],
+                  "cwd": "frontend",
+                  "returncode": 0,
+                  "timed_out": false,
+                  "error": null,
+                  "started_at": "2026-12-09T06:07:06.235168+00:00",
+                  "finished_at": "2026-12-09T06:07:10.743943+00:00",
+                  "stdout_log": "/Users/maomao/Documents/行外开发XcodeAgent/ith/120903/.devagentstudio/runtime/tests/frontend_build/stdout.log",
+                  "stderr_log": "/Users/maomao/Documents/行外开发XcodeAgent/ith/120903/.devagentstudio/runtime/tests/frontend_build/stderr.log",
+                  "stdout_log_virtual": "/.devagentstudio/runtime/tests/frontend_build/stdout.log",
+                  "stderr_log_virtual": "/.devagentstudio/runtime/tests/frontend_build/stderr.log",
+                  "stdout_tail": "  Rsbuild v1.0.14\n\nready   Built in 1.09 s (web)\nwarn    Compile Warning: \n⚠ Unknown at rule: @theme at static/css/index.8fc59cd2.css:2:7\n\n⚠ Unknown at rule: @theme at static/css/713.dad43946.css:2:9\n\n⚠ Unknown at rule: @theme at static/css/713.dad43946.css:6:9\n\n⚠ Unknown at rule: @tailwind at static/css/713.dad43946.css:325:12\n\n\n  File (web)                                Size         Gzip    \n  build/static/js/async/923.110ef26e.js     0.38 kB      0.30 kB\n  build/static/js/async/844.5c4fe19f.js     0.59 kB      0.44 kB\n  build/index.html                          0.92 kB      0.46 kB\n  build/static/css/index.8fc59cd2.css       2.2 kB       0.58 kB\n  build/static/svg/icon20.232d197f.svg      4.7 kB       2.1 kB\n  build/static/js/lib-router.8af4ada6.js    19.9 kB      7.3 kB\n  build/static/css/713.dad43946.css         23.1 kB      5.9 kB\n  build/static/js/index.12826ac0.js         57.9 kB      19.2 kB\n  build/static/js/lib-react.01625cc3.js     140.3 kB     45.1 kB\n  build/static/js/async/883.bd4fc52e.js     185.9 kB     53.8 kB\n  build/static/js/713.30b09902.js           1419.5 kB    364.1 kB\n\n  Total: 1855.4 kB (gzip: 499.3 kB)\n\n",
+                  "stderr_tail": "$ tsc -b && rsbuild build\n",
+                  "nodeRuntime": {
+                    "path": "/Users/maomao/.nvm/versions/node/v22.23.1/bin/node",
+                    "version": "v22.23.1",
+                    "source": "NVM_BIN"
+                  }
+                }
+              },
+              {
+                "id": "backend_build",
+                "name": "后端构建检查",
+                "layer": "backend",
+                "language": "java",
+                "passed": true,
+                "skipped": true,
+                "required": false,
+                "command": null,
+                "evidence": "应用无后端业务实体与 API 契约，跳过后端检查。",
+                "failure_category": null,
+                "execution": {
+                  "tool": "none",
+                  "argv": [],
+                  "cwd": ".",
+                  "returncode": null,
+                  "timed_out": false,
+                  "stdout_log": null,
+                  "stderr_log": null
+                }
+              },
+              {
+                "id": "backend_startup",
+                "name": "后端启动检查",
+                "layer": "backend",
+                "language": "java",
+                "passed": true,
+                "skipped": true,
+                "required": false,
+                "command": null,
+                "evidence": "应用无后端业务实体与 API 契约，跳过后端启动检查。",
+                "failure_category": null,
+                "execution": {
+                  "tool": "none",
+                  "argv": [],
+                  "cwd": ".",
+                  "returncode": null,
+                  "timed_out": false,
+                  "stdout_log": null,
+                  "stderr_log": null
+                },
+                "source_fingerprint": "57ab3cd9044cb87d5b09bd91a7957e2a5b55a51411df36a91fe633f3bc63db45"
+              },
+              {
+                "id": "backend_static_check",
+                "name": "后端静态检查通过",
+                "layer": "backend",
+                "language": "java",
+                "passed": true,
+                "skipped": true,
+                "required": false,
+                "command": null,
+                "evidence": "应用无后端业务实体与 API 契约，跳过后端检查。",
+                "failure_category": null,
+                "execution": {
+                  "tool": "none",
+                  "argv": [],
+                  "cwd": ".",
+                  "returncode": null,
+                  "timed_out": false,
+                  "stdout_log": null,
+                  "stderr_log": null
+                }
+              },
+              {
+                "id": "frontend_performance",
+                "name": "前端性能测试",
+                "layer": "frontend",
+                "language": "typescript",
+                "passed": true,
+                "skipped": true,
+                "required": false,
+                "blocking": false,
+                "advisory": true,
+                "command": null,
+                "evidence": "本轮跳过前端性能测试，不启动前端、不执行 Lighthouse。",
+                "failure_category": null,
+                "execution": {
+                  "tool": "none",
+                  "argv": [],
+                  "cwd": ".",
+                  "returncode": null,
+                  "timed_out": false,
+                  "stdout_log": null,
+                  "stderr_log": null
+                }
+              }
+            ],
+            "summary": {
+              "total": 6,
+              "passed": 6,
+              "failed": 0
+            },
+            "needs_revision": false,
+            "revision_requests": [],
+            "quality_gate": {
+              "passed": true,
+              "required_checks": [
+                "frontend_install",
+                "frontend_build"
+              ],
+              "evaluated_by": "deterministic-quality-gate"
+            }
+          }
         },
         "artifactRefs": [],
-        "createdAt": "2026-12-09T06:04:15.366322Z",
+        "createdAt": "2026-12-09T06:12:23.077884Z",
         "submittedAt": null
       },
       "error": null,
-      "startedAt": "2026-12-09T06:04:14.838445Z",
-      "updatedAt": "2026-12-09T06:04:15.366332Z"
+      "startedAt": "2026-12-09T06:12:18.934856Z",
+      "updatedAt": "2026-12-09T06:12:23.077909Z"
     }
   },
   "resourceLocks": {
     "application": null,
     "pages": {
       "welcome_greeting_display_home": {
-        "runId": "01f9cdb9-67fd-46b0-9827-f114ff1aad72",
+        "runId": "ccec7022-101c-481e-af60-4547754bc449",
         "ownerPageId": "welcome_greeting_display_home",
         "mode": "exclusive",
         "role": "primary",
         "reason": "primary_target",
-        "acquiredAt": "2026-12-09T06:04:14.838445Z"
+        "acquiredAt": "2026-12-09T06:12:18.934856Z"
       }
     },
     "apiContracts": {},
