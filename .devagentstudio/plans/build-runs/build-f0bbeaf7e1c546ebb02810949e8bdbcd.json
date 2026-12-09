@@ -1,0 +1,426 @@
+{
+  "schema_version": "build-dag.v4",
+  "application": {
+    "unit_id": "application:root",
+    "status": "prepared"
+  },
+  "build_units": {
+    "application:root": {
+      "id": "application:root",
+      "kind": "application",
+      "status": "not_prepared",
+      "task_ids": [],
+      "depends_on_unit_ids": [],
+      "source_refs": {}
+    },
+    "backend:auth-resources": {
+      "id": "backend:auth-resources",
+      "kind": "backend",
+      "status": "not_prepared",
+      "task_ids": [],
+      "depends_on_unit_ids": [],
+      "source_refs": {}
+    },
+    "frontend:shell": {
+      "id": "frontend:shell",
+      "kind": "frontend",
+      "status": "not_prepared",
+      "task_ids": [],
+      "depends_on_unit_ids": [],
+      "source_refs": {
+        "type": "application_unit",
+        "target": {
+          "type": "application",
+          "id": "application"
+        }
+      },
+      "generation_strategy": "prerequisite_only",
+      "participation": "prerequisite_only",
+      "generation_status": "not_required",
+      "input_fingerprint": "99ba9989baf0b60e7a4fb779cf6ca6b4642ff5295c811a95273134cb6d661551"
+    },
+    "frontend:api-client": {
+      "id": "frontend:api-client",
+      "kind": "frontend",
+      "status": "not_prepared",
+      "task_ids": [],
+      "depends_on_unit_ids": [],
+      "source_refs": {}
+    },
+    "frontend:auth-guard": {
+      "id": "frontend:auth-guard",
+      "kind": "frontend",
+      "status": "not_prepared",
+      "task_ids": [],
+      "depends_on_unit_ids": [],
+      "source_refs": {}
+    },
+    "backend:bootstrap": {
+      "id": "backend:bootstrap",
+      "kind": "backend",
+      "status": "not_prepared",
+      "task_ids": [],
+      "depends_on_unit_ids": [],
+      "source_refs": {}
+    },
+    "app:integration": {
+      "id": "app:integration",
+      "kind": "application",
+      "status": "not_prepared",
+      "task_ids": [],
+      "depends_on_unit_ids": [],
+      "source_refs": {}
+    },
+    "page:welcome_greeting_display_home": {
+      "id": "page:welcome_greeting_display_home",
+      "kind": "page",
+      "page_id": "welcome_greeting_display_home",
+      "status": "prepared",
+      "task_ids": [
+        "page:welcome_greeting_display_home::page"
+      ],
+      "depends_on_unit_ids": [],
+      "source_refs": {
+        "type": "page_implementation_contract",
+        "target": {
+          "type": "page",
+          "id": "welcome_greeting_display_home",
+          "page_key": "WelcomeGreetingDisplayHome"
+        },
+        "page_implementation_contract": {
+          "id": "welcome_greeting_display_home"
+        },
+        "endpoint_ids": [],
+        "entity_ids": [],
+        "endpoint_designs": [],
+        "mapping_flows": []
+      },
+      "input_fingerprint": "51e0ee2df9dacb3f81d7734d3a24bffa551d8fdb4f507254f62db6370b4d4e04"
+    }
+  },
+  "unit_graph": {
+    "schema_version": "build-unit-graph.v3",
+    "nodes": [
+      "application:root",
+      "backend:auth-resources",
+      "frontend:shell",
+      "frontend:api-client",
+      "frontend:auth-guard",
+      "backend:bootstrap",
+      "app:integration",
+      "page:welcome_greeting_display_home"
+    ],
+    "edges": [
+      {
+        "from": "backend:auth-resources",
+        "to": "backend:bootstrap",
+        "type": "depends_on"
+      },
+      {
+        "from": "application:root",
+        "to": "backend:auth-resources",
+        "type": "contains"
+      },
+      {
+        "from": "application:root",
+        "to": "frontend:shell",
+        "type": "contains"
+      },
+      {
+        "from": "application:root",
+        "to": "frontend:api-client",
+        "type": "contains"
+      },
+      {
+        "from": "application:root",
+        "to": "frontend:auth-guard",
+        "type": "contains"
+      },
+      {
+        "from": "application:root",
+        "to": "backend:bootstrap",
+        "type": "contains"
+      },
+      {
+        "from": "application:root",
+        "to": "page:welcome_greeting_display_home",
+        "type": "contains"
+      },
+      {
+        "from": "frontend:shell",
+        "to": "page:welcome_greeting_display_home",
+        "type": "depends_on"
+      },
+      {
+        "from": "frontend:api-client",
+        "to": "page:welcome_greeting_display_home",
+        "type": "depends_on"
+      },
+      {
+        "from": "page:welcome_greeting_display_home",
+        "to": "app:integration",
+        "type": "depends_on"
+      }
+    ],
+    "validation": {
+      "is_valid": true,
+      "errors": []
+    }
+  },
+  "unit_skeleton": {
+    "input_fingerprint": "6186c304637f94b3998cc3ce5b1fbcbf02fcf0943a8fa1b51bb3a5458cf65e3c",
+    "project_plan_version": null,
+    "workspace_revision": "a8ba50a67bde7ca028ff44f1",
+    "reused": false
+  },
+  "task_registry": {
+    "page:welcome_greeting_display_home::page": {
+      "allowed_paths": [
+        "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+      ],
+      "can_run_in_parallel": true,
+      "change_scope": [
+        {
+          "description": "按当前 PageImplementationContract 完善 WelcomeGreetingDisplayHome 页面：展示「中午好！」问候字符串，加载时自动渲染结果，异常或无结果时给出可见提示，不提供编辑/保存/删除入口，采用侧边导航布局且不渲染页脚（由外壳提供）；页面不自带路由注册或 API 客户端职责。",
+          "operation": "modify",
+          "path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+        }
+      ],
+      "deliverables": [
+        {
+          "id": "page:welcome_greeting_display_home::page::deliverable",
+          "kind": "frontend.page",
+          "target_id": "welcome_greeting_display_home",
+          "paths": [
+            "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          ],
+          "provides": [
+            "frontend.page:welcome_greeting_display_home"
+          ]
+        }
+      ],
+      "dependencies": [],
+      "description": "在既有页面入口 frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx 实现 pageId 为 welcome_greeting_display_home 的正式 PageImplementationContract：页面加载即自动展示问候字符串「中午好！」，内容准确、无缺字乱码或多余修饰；不依赖任何 requiredEndpointIds（合同为空），不引入未声明的接口调用；无结果或异常时渲染可见提示，避免空白页或不可读错误；不提供任何编辑、保存、删除等操作入口；布局遵循侧边导航结构、页头可见、页脚不出现，适配 PC 浏览；任何访问者无需登录即可查看。不得新增路由/菜单注册、共享脚手架、占位页、API 客户端、测试或校验类职责。",
+      "id": "page:welcome_greeting_display_home::page",
+      "impact_scope": {
+        "affected_modules": [
+          "frontend/src/pages/WelcomeGreetingDisplayHome"
+        ],
+        "public_contracts": [
+          "frontend.page:welcome_greeting_display_home"
+        ],
+        "risks": [
+          "问候文案若与接口/期望字符串不一致将不满足产品验收",
+          "异常分支缺少可见提示会导致空白页"
+        ],
+        "summary": "仅改造既有 WelcomeGreetingDisplayHome 页面组件以符合页面实现合同，不触及路由注册、API 客户端与外壳职责。"
+      },
+      "owner": "frontend",
+      "parallel_reason": "任务 target_files 明确且互斥，允许受限 subagent 直接写入。",
+      "status": "pending",
+      "target_files": [
+        "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+      ],
+      "task_type": "frontend.code",
+      "title": "实现 WelcomeGreetingDisplayHome 问候展示页面",
+      "unit_id": "page:welcome_greeting_display_home",
+      "source_refs": {
+        "type": "page_implementation_contract",
+        "target": {
+          "type": "page",
+          "id": "welcome_greeting_display_home",
+          "page_key": "WelcomeGreetingDisplayHome"
+        },
+        "page_implementation_contract": {
+          "id": "welcome_greeting_display_home"
+        },
+        "endpoint_ids": [],
+        "entity_ids": [],
+        "endpoint_designs": [],
+        "mapping_flows": [],
+        "page_input_sha256": "a01f9cf3e43f0db8f55ed07f3a3f5cc20aa6eec73f99512042601c5c039e2734"
+      },
+      "requires_capabilities": [],
+      "provides_capabilities": [
+        "page:welcome_greeting_display_home"
+      ],
+      "unit_dependencies": [
+        "frontend:shell",
+        "frontend:api-client"
+      ],
+      "dependency_rewrites": [],
+      "missing_unit_dependencies": [
+        "frontend:api-client"
+      ],
+      "invalid_dependencies": [],
+      "acceptance_checks": [
+        {
+          "id": "acceptance:page:welcome_greeting_display_home::page:file_operation:87842b39b33f",
+          "kind": "file_operation",
+          "description": "工程文件 frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx 必须完成 modify 操作，工作区差异类型必须为 modified。",
+          "required": true,
+          "target_paths": [
+            "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          ],
+          "expected": {
+            "operation": "modify",
+            "change_type": "modified"
+          },
+          "verification_stage": "build"
+        },
+        {
+          "id": "acceptance:page:welcome_greeting_display_home::page:scope_boundary:2f8521c9fe5d",
+          "kind": "scope_boundary",
+          "description": "任务实际文件变更必须全部位于 change_scope 或 allowed_paths 声明范围内。",
+          "required": true,
+          "target_paths": [
+            "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          ],
+          "expected": {
+            "allowed_paths": [
+              "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+            ]
+          },
+          "verification_stage": "build"
+        },
+        {
+          "id": "acceptance:page:welcome_greeting_display_home::page:page_entry:a2cc04799715",
+          "kind": "page_entry",
+          "description": "页面交付物必须包含可读取的 index.tsx 页面入口。",
+          "required": true,
+          "target_paths": [
+            "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          ],
+          "expected": {
+            "page_id": "welcome_greeting_display_home",
+            "entry_path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          },
+          "verification_stage": "build"
+        },
+        {
+          "id": "acceptance:page:welcome_greeting_display_home::page:page_default_export:f727dccb4b6f",
+          "kind": "page_default_export",
+          "description": "页面入口必须提供 default export，确保路由可以加载页面组件。",
+          "required": true,
+          "target_paths": [
+            "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          ],
+          "expected": {
+            "entry_path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx",
+            "requires_default_export": true
+          },
+          "verification_stage": "build"
+        },
+        {
+          "id": "acceptance:page:welcome_greeting_display_home::page:page_placeholder:31badce7ffd6",
+          "kind": "page_placeholder",
+          "description": "页面入口不得保留模板占位内容。",
+          "required": true,
+          "target_paths": [
+            "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          ],
+          "expected": {
+            "entry_path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx",
+            "forbidden_markers": [
+              "hello agent!",
+              "待 Agent 生成真实内容",
+              "待agent生成真实内容",
+              "临时占位",
+              "placeholder content"
+            ]
+          },
+          "verification_stage": "build"
+        },
+        {
+          "id": "acceptance:page:welcome_greeting_display_home::page:frontend_api_boundary:f68286dff266",
+          "kind": "frontend_api_boundary",
+          "description": "页面及任务内组件经业务模块消费 API，查询由 useRequest 管理，UI request 属性不执行请求。",
+          "required": true,
+          "target_paths": [
+            "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+          ],
+          "expected": {},
+          "verification_stage": "build"
+        }
+      ],
+      "business_acceptance_checks": [],
+      "execution_strategy": "agent",
+      "platform_executor": null,
+      "executionMode": "subagent-direct-write",
+      "assignedAgent": "fullstack-builder",
+      "directWriteReason": "任务 target_files 明确且互斥，允许受限 subagent 直接写入。",
+      "parallel_with": []
+    }
+  },
+  "task_graph": {
+    "schema_version": "build-task-graph.v3",
+    "nodes": [
+      "page:welcome_greeting_display_home::page"
+    ],
+    "edges": [],
+    "roots": [
+      "page:welcome_greeting_display_home::page"
+    ],
+    "leaves": [
+      "page:welcome_greeting_display_home::page"
+    ],
+    "topological_order": [
+      "page:welcome_greeting_display_home::page"
+    ],
+    "execution_layers": [
+      {
+        "index": 1,
+        "mode": "serial",
+        "tasks": [
+          "page:welcome_greeting_display_home::page"
+        ],
+        "reason": "任务 target_files 明确且互斥，允许受限 subagent 直接写入。"
+      }
+    ],
+    "validation": {
+      "is_valid": true,
+      "errors": []
+    }
+  },
+  "summary": {
+    "total": 1,
+    "frontend": 1,
+    "backend": 0,
+    "database": 0,
+    "pending": 1,
+    "running": 0,
+    "completed": 0,
+    "already_satisfied": 0,
+    "failed": 0,
+    "results": 1
+  },
+  "execution": {
+    "batches": [
+      {
+        "index": 1,
+        "mode": "serial",
+        "tasks": [
+          "page:welcome_greeting_display_home::page"
+        ],
+        "reason": "任务 target_files 明确且互斥，允许受限 subagent 直接写入。"
+      }
+    ],
+    "blocked_batches": []
+  },
+  "build_execution_scope": {
+    "type": "page",
+    "targetId": "welcome_greeting_display_home"
+  },
+  "template_context": {
+    "state_path": ".devagentstudio/template-state.json",
+    "template_revision": "2026.10.19.1",
+    "effective_capabilities": {}
+  },
+  "status": "ready",
+  "confirmation_status": "confirmed",
+  "confirmed_at": "2026-12-09T02:58:44.216840+00:00",
+  "confirmed_from": {
+    "planning_run_id": "planning-5e5797f4930c4c3bb7fea296d6d7d2c5",
+    "draft_digest": "23c2412b2893dac82b16c7f7ae633d5befc355a179dc9539a43b46e2ee7ae908"
+  }
+}

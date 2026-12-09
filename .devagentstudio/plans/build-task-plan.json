@@ -168,32 +168,22 @@
     }
   },
   "unit_skeleton": {
-    "input_fingerprint": "94b9f1a5673f0e1f22ac980b77589971ff7b08ff76daaba75c6bef089f4805ff",
+    "input_fingerprint": "6186c304637f94b3998cc3ce5b1fbcbf02fcf0943a8fa1b51bb3a5458cf65e3c",
     "project_plan_version": null,
-    "workspace_revision": "3cd528b450c0fe4c75466e14",
+    "workspace_revision": "a8ba50a67bde7ca028ff44f1",
     "reused": false
   },
   "task_registry": {
     "page:welcome_greeting_display_home::page": {
-      "id": "page:welcome_greeting_display_home::page",
-      "unit_id": "page:welcome_greeting_display_home",
-      "owner": "frontend",
-      "task_type": "frontend.code",
-      "status": "completed",
-      "title": "实现首页问候语展示页面",
-      "description": "在 frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx 实现页面 welcome_greeting_display_home：页面加载时自动获取问候字符串并展示「中午好！」等接口返回内容，无需用户点击；接口无结果或异常时展示可见的提示信息，避免空白页或不可读错误；页面文本只读，不提供编辑、保存、删除入口；页面自身不引入登录或授权校验，布局按侧边导航呈现（页头可见、页脚隐藏由外壳承担），不发起任何网络请求（requiredEndpointIds 为空），所需数据以页面内静态/默认问候内容呈现。可按需在同目录下新增页面私有组件或样式文件。",
-      "dependencies": [],
-      "target_files": [
-        "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
-      ],
       "allowed_paths": [
         "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
       ],
+      "can_run_in_parallel": true,
       "change_scope": [
         {
-          "path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx",
-          "operation": "add",
-          "description": "新增 WelcomeGreetingDisplayHome 页面组件：展示问候字符串，处理空值与异常提示，只读无操作入口"
+          "description": "按当前 PageImplementationContract 完善 WelcomeGreetingDisplayHome 页面：展示「中午好！」问候字符串，加载时自动渲染结果，异常或无结果时给出可见提示，不提供编辑/保存/删除入口，采用侧边导航布局且不渲染页脚（由外壳提供）；页面不自带路由注册或 API 客户端职责。",
+          "operation": "modify",
+          "path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
         }
       ],
       "deliverables": [
@@ -209,18 +199,31 @@
           ]
         }
       ],
+      "dependencies": [],
+      "description": "在既有页面入口 frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx 实现 pageId 为 welcome_greeting_display_home 的正式 PageImplementationContract：页面加载即自动展示问候字符串「中午好！」，内容准确、无缺字乱码或多余修饰；不依赖任何 requiredEndpointIds（合同为空），不引入未声明的接口调用；无结果或异常时渲染可见提示，避免空白页或不可读错误；不提供任何编辑、保存、删除等操作入口；布局遵循侧边导航结构、页头可见、页脚不出现，适配 PC 浏览；任何访问者无需登录即可查看。不得新增路由/菜单注册、共享脚手架、占位页、API 客户端、测试或校验类职责。",
+      "id": "page:welcome_greeting_display_home::page",
       "impact_scope": {
-        "summary": "新增首页问候语展示页面组件，注册与外壳由平台负责，不改动其他模块",
         "affected_modules": [
           "frontend/src/pages/WelcomeGreetingDisplayHome"
         ],
-        "public_contracts": [],
+        "public_contracts": [
+          "frontend.page:welcome_greeting_display_home"
+        ],
         "risks": [
-          "页面路径需与平台 PageKey WelcomeGreetingDisplayHome 保持一致"
-        ]
+          "问候文案若与接口/期望字符串不一致将不满足产品验收",
+          "异常分支缺少可见提示会导致空白页"
+        ],
+        "summary": "仅改造既有 WelcomeGreetingDisplayHome 页面组件以符合页面实现合同，不触及路由注册、API 客户端与外壳职责。"
       },
-      "can_run_in_parallel": true,
+      "owner": "frontend",
       "parallel_reason": "任务 target_files 明确且互斥，允许受限 subagent 直接写入。",
+      "status": "completed",
+      "target_files": [
+        "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
+      ],
+      "task_type": "frontend.code",
+      "title": "实现 WelcomeGreetingDisplayHome 问候展示页面",
+      "unit_id": "page:welcome_greeting_display_home",
       "source_refs": {
         "type": "page_implementation_contract",
         "target": {
@@ -252,16 +255,16 @@
       "invalid_dependencies": [],
       "acceptance_checks": [
         {
-          "id": "acceptance:page:welcome_greeting_display_home::page:file_operation:076d2b3b3197",
+          "id": "acceptance:page:welcome_greeting_display_home::page:file_operation:87842b39b33f",
           "kind": "file_operation",
-          "description": "工程文件 frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx 必须完成 add 操作，工作区差异类型必须为 added。",
+          "description": "工程文件 frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx 必须完成 modify 操作，工作区差异类型必须为 modified。",
           "required": true,
           "target_paths": [
             "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx"
           ],
           "expected": {
-            "operation": "add",
-            "change_type": "added"
+            "operation": "modify",
+            "change_type": "modified"
           },
           "verification_stage": "build"
         },
@@ -347,8 +350,28 @@
       "assignedAgent": "fullstack-builder",
       "directWriteReason": "任务 target_files 明确且互斥，允许受限 subagent 直接写入。",
       "parallel_with": [],
-      "updated_by": "build-scheduler",
+      "updated_at": "2026-12-09T02:59:39.497229+00:00",
       "failure_category": null,
+      "acceptance_status": {
+        "engineering": "passed",
+        "business": "skipped"
+      },
+      "business_acceptance_summary": {
+        "total": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "skipped": 0,
+        "duration_ms_total": 0,
+        "duration_ms_avg": 0,
+        "by_kind": {}
+      },
+      "last_result_status": "completed",
+      "failure_reason": null,
+      "business_acceptance_evidence": [],
+      "scheduler": {
+        "started_at": "2026-12-09T02:58:44.370057+00:00"
+      },
       "acceptance_evidence": [
         {
           "check_id": "acceptance:page:welcome_greeting_display_home::page:frontend_api_boundary:f68286dff266",
@@ -365,7 +388,7 @@
               "file_path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx",
               "line": null,
               "message": "规则检查通过。",
-              "file_version": "4492b2ad20dba860e37fa66cc5467e8110e750ca3fd28f47a5ccd8cfc9db1073"
+              "file_version": "966a38a5755839d67b6b15369aa79d3d015d783f543dc0f19bbb74802e82d3f3"
             },
             {
               "task_id": "page:welcome_greeting_display_home::page",
@@ -375,33 +398,13 @@
               "file_path": "frontend/src/pages/WelcomeGreetingDisplayHome/index.tsx",
               "line": null,
               "message": "规则检查通过。",
-              "file_version": "4492b2ad20dba860e37fa66cc5467e8110e750ca3fd28f47a5ccd8cfc9db1073"
+              "file_version": "966a38a5755839d67b6b15369aa79d3d015d783f543dc0f19bbb74802e82d3f3"
             }
           ]
         }
       ],
-      "acceptance_status": {
-        "engineering": "passed",
-        "business": "skipped"
-      },
-      "business_acceptance_summary": {
-        "total": 0,
-        "passed": 0,
-        "failed": 0,
-        "blocked": 0,
-        "skipped": 0,
-        "duration_ms_total": 0,
-        "duration_ms_avg": 0,
-        "by_kind": {}
-      },
       "failure_detail": null,
-      "last_result_status": "completed",
-      "failure_reason": null,
-      "scheduler": {
-        "started_at": "2026-12-09T01:51:36.444557+00:00"
-      },
-      "updated_at": "2026-12-09T01:52:31.727351+00:00",
-      "business_acceptance_evidence": []
+      "updated_by": "build-scheduler"
     }
   },
   "task_graph": {
@@ -470,15 +473,15 @@
   },
   "status": "ready",
   "confirmation_status": "confirmed",
-  "confirmed_at": "2026-12-09T01:51:36.298057+00:00",
+  "confirmed_at": "2026-12-09T02:58:44.216840+00:00",
   "confirmed_from": {
-    "planning_run_id": "planning-40fded88dabd41319bac07205162607b",
-    "draft_digest": "fef3b3c3dcdf3c589c7f9f50b191a2953c1e8cfdbdc4c28e66fa787959c596eb"
+    "planning_run_id": "planning-5e5797f4930c4c3bb7fea296d6d7d2c5",
+    "draft_digest": "23c2412b2893dac82b16c7f7ae633d5befc355a179dc9539a43b46e2ee7ae908"
   },
   "last_update": {
     "stage": "build_scheduler",
     "updated_by": "build-scheduler",
-    "build_run_id": "build-58603e1d3cbe45d5b87813b2fb2594f4",
-    "updated_at": "2026-12-09T01:52:31.730883+00:00"
+    "build_run_id": "build-f0bbeaf7e1c546ebb02810949e8bdbcd",
+    "updated_at": "2026-12-09T02:59:39.500433+00:00"
   }
 }

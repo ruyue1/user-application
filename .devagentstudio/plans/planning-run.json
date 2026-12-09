@@ -1,7 +1,7 @@
 {
-  "planning_run_id": "planning-40fded88dabd41319bac07205162607b",
-  "workflow_run_id": "2494bc27-2d92-428a-bb5a-3a9644c28ac0",
-  "thread_id": "26745542-fb5a-44b2-9da3-76d1512a63e5",
+  "planning_run_id": "planning-5e5797f4930c4c3bb7fea296d6d7d2c5",
+  "workflow_run_id": "449ff6d3-0f36-4f09-a305-8ac52a845dc4",
+  "thread_id": "27e4076e-1a8a-4608-ae11-31e903817814",
   "revision": 8,
   "status": "active",
   "phase": "persisting_pending",
@@ -9,8 +9,8 @@
     "type": "page",
     "targetId": "welcome_greeting_display_home"
   },
-  "input_fingerprint": "550bba6a278fe69c344055d08f4957fc2d6fea6573efa298003d9596d041cdd9",
-  "base_confirmed_plan_digest": null,
+  "input_fingerprint": "b0ba6bbdfca33ba8150f36257928bfc878e3d82853225669b88d1033db6d4dc5",
+  "base_confirmed_plan_digest": "450ce016dae55e43b61297443126376fe756cc29f4460341b59f77d4769d6492",
   "required_unit_ids": [
     "frontend:shell",
     "page:welcome_greeting_display_home"
@@ -54,14 +54,14 @@
       "total_attempts": 1,
       "retained_task_ids": [],
       "reusable_capabilities": [],
-      "latest_candidate_id": "candidate-e1ce94c421dd4f868a33ff3e3cabfb41",
+      "latest_candidate_id": "candidate-8ad7ff15092d49c99929f02d68b02846",
       "candidate_task_count": 1,
       "current_issues": [],
       "round_history": [],
       "expected_identity": null
     }
   },
-  "started_at": "2026-12-09T01:50:28.483378Z",
-  "updated_at": "2026-12-09T01:50:35.994498Z",
+  "started_at": "2026-12-09T02:58:33.362031Z",
+  "updated_at": "2026-12-09T02:58:41.334190Z",
   "failure": null
 }
