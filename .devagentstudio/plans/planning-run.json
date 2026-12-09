@@ -1,0 +1,67 @@
+{
+  "planning_run_id": "planning-40fded88dabd41319bac07205162607b",
+  "workflow_run_id": "2494bc27-2d92-428a-bb5a-3a9644c28ac0",
+  "thread_id": "26745542-fb5a-44b2-9da3-76d1512a63e5",
+  "revision": 8,
+  "status": "active",
+  "phase": "persisting_pending",
+  "build_execution_scope": {
+    "type": "page",
+    "targetId": "welcome_greeting_display_home"
+  },
+  "input_fingerprint": "550bba6a278fe69c344055d08f4957fc2d6fea6573efa298003d9596d041cdd9",
+  "base_confirmed_plan_digest": null,
+  "required_unit_ids": [
+    "frontend:shell",
+    "page:welcome_greeting_display_home"
+  ],
+  "unit_display_names": {
+    "frontend:shell": "前端应用环境",
+    "page:welcome_greeting_display_home": "欢迎页页面"
+  },
+  "planning_unit_ids": [
+    "page:welcome_greeting_display_home"
+  ],
+  "global_repair_round": 0,
+  "global_repair_limit": 2,
+  "global_issues": [],
+  "unit_states": {
+    "frontend:shell": {
+      "unit_id": "frontend:shell",
+      "kind": "frontend",
+      "participation": "prerequisite_only",
+      "generation_strategy": "prerequisite_only",
+      "generation_status": "not_required",
+      "generation_round": 1,
+      "attempt_in_round": 0,
+      "total_attempts": 0,
+      "retained_task_ids": [],
+      "reusable_capabilities": [],
+      "latest_candidate_id": null,
+      "candidate_task_count": 0,
+      "current_issues": [],
+      "round_history": [],
+      "expected_identity": null
+    },
+    "page:welcome_greeting_display_home": {
+      "unit_id": "page:welcome_greeting_display_home",
+      "kind": "page",
+      "participation": "generate_only",
+      "generation_strategy": "model",
+      "generation_status": "candidate_ready",
+      "generation_round": 1,
+      "attempt_in_round": 1,
+      "total_attempts": 1,
+      "retained_task_ids": [],
+      "reusable_capabilities": [],
+      "latest_candidate_id": "candidate-e1ce94c421dd4f868a33ff3e3cabfb41",
+      "candidate_task_count": 1,
+      "current_issues": [],
+      "round_history": [],
+      "expected_identity": null
+    }
+  },
+  "started_at": "2026-12-09T01:50:28.483378Z",
+  "updated_at": "2026-12-09T01:50:35.994498Z",
+  "failure": null
+}
