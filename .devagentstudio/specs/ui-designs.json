@@ -1,0 +1,50 @@
+{
+  "schema_version": "ui-manifest.v3",
+  "confirmation_status": "confirmed",
+  "product_plan_sha256": "6e8f322e09dea5df6233310dbde847a339506aaae0f1045d55757764333f9312",
+  "pages": [
+    {
+      "pageId": "system_time_display",
+      "page_key": "SystemTimeDisplay",
+      "preview_path": "/page/system-time-display",
+      "code_path": "",
+      "status": "pending",
+      "bindings": {
+        "actions": [],
+        "information_items": [
+          {
+            "informationItemId": "current_system_time",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "application_frame",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "access_method",
+            "controlIds": []
+          }
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "code_sha256": "",
+        "checks": [
+          {
+            "id": "product-action-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "product-information-bindings",
+            "status": "failed"
+          },
+          {
+            "id": "no-unowned-business-ui",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ]
+}
