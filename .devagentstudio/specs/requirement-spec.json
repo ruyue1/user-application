@@ -1,0 +1,74 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-12-10T07:06:33.841608+00:00",
+  "summary": "面向前端 PC 终端的单一页面应用，采用侧边导航布局（side）、页头启用、页脚禁用；应用唯一的页面通过接口获取并展示后端系统返回的当前时间，后端数据来源类型为数据库。应用不启用认证登录，也不涉及权限控制，用户无需登录即可进入该页面查看后端系统时间；页面本身不提供时间的维护类操作。",
+  "source_request": "请为新应用「简单api应用」完成需求、产品、UI（可跳过）和技术规划。；应用场景：只有一个页面，页面通过接口显示返回的后端系统时间，；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。",
+  "app_info": {
+    "name": "简单api应用",
+    "summary": "面向前端 PC 终端的单一页面应用，采用侧边导航布局（side）、页头启用、页脚禁用；应用唯一的页面通过接口获取并展示后端系统返回的当前时间，后端数据来源类型为数据库。应用不启用认证登录，也不涉及权限控制，用户无需登录即可进入该页面查看后端系统时间；页面本身不提供时间的维护类操作。",
+    "target": "",
+    "route_root_path": "/page",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "后端系统时间查看者",
+      "description": "使用 PC 终端打开应用首页，查看接口返回的后端系统时间的业务参与者；本应用不启用认证，该类参与者无登录要求，也不因角色差异受到任何访问限制。",
+      "id": "backend_system_time_viewer"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "后端系统时间展示",
+      "description": "负责在应用唯一页面中展示后端系统的当前时间。页面加载时通过接口读取后端系统时间，并将接口返回的时间结果呈现给用户；后端数据来源类型为数据库。本模块只提供时间结果的查看，不提供时间的新增、编辑、删除，也不包含筛选、搜索、分页或排序等操作。跨页面规则：应用仅此一个业务页面，采用侧边导航布局，页头启用、页脚禁用，目标终端为 PC；不启用认证登录，页面访问不设置权限限制。",
+      "priority": "must",
+      "id": "backend_system_time_management"
+    }
+  ],
+  "pages": [
+    {
+      "name": "后端系统时间展示",
+      "path": "/page/backend-system-time-display",
+      "module_id": "backend_system_time_management",
+      "description": "应用唯一页面，同时作为首页，采用侧边导航布局并启用页头、禁用页脚，面向 PC 终端。页面在加载时调用接口获取后端系统当前时间，并将接口返回的时间结果显示在页面上，供用户查看。页面为只读展示，不提供任何时间维护操作，也无筛选、分页等交互；页面不要求登录，不做权限限制。",
+      "pageId": "backend_system_time_display"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "查看后端系统时间",
+      "steps": [
+        "用户通过 PC 终端访问应用，经侧边导航进入后端系统时间展示页面（应用首页）。",
+        "页面加载时向接口发起后端系统时间查询请求，后端基于数据库数据源返回系统当前时间。",
+        "页面展示接口返回的后端系统时间，用户查看该时间结果。"
+      ],
+      "id": "view_backend_system_time",
+      "description": "用户在本应用首页查看后端系统当前时间的过程，体现后端系统时间展示模块的查看型规则：仅读取并展示接口返回的时间结果，不涉及任何数据维护。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "```json\n{\n  \"version\": \"1.0\",\n  \"status\": \"draft\",\n  \"generated_at\": \"2025-02-18T00:00:00Z\",\n  \"app_info\": {\n    \"name\": \"简单api应用\",\n    \"summary\": \"面向前端 PC 终端的单一页面应用，采用侧边导航布局（side）、页头启用、页脚禁用；应用唯一的页面通过接口获取并展示后端系统返回的当前时间，后端数据来源类型为数据库。应用不启用认证登录，也不涉及权限控制，用户无需登录即可进入该页面查看后端系统时间；页面本身不提供时间的维护类操作。\",\n    \"route_root_path\": \"/\"\n  },\n  \"user_roles\": [\n    {\n      \"id\": \"backend_system_time_viewer\",\n      \"name\": \"后端系统时间查看者\",\n      \"description\": \"使用 PC 终端打开应用首页，查看接口返回的后端系统时间的业务参与者；本应用不启用认证，该类参与者无登录要求，也不因角色差异受到任何访问限制。\"\n    }\n  ],\n  \"feature_modules\": [\n    {\n      \"id\": \"backend_system_time_management\",\n      \"name\": \"后端系统时间展示\",\n      \"description\": \"负责在应用唯一页面中展示后端系统的当前时间。页面加载时通过接口读取后端系统时间，并将接口返回的时间结果呈现给用户；后端数据来源类型为数据库。本模块只提供时间结果的查看，不提供时间的新增、编辑、删除，也不包含筛选、搜索、分页或排序等操作。跨页面规则：应用仅此一个业务页面，采用侧边导航布局，页头启用、页脚禁用，目标终端为 PC；不启用认证登录，页面访问不设置权限限制。\"\n    }\n  ],\n  \"pages\": [\n    {\n      \"pageId\": \"backend_system_time_display\",\n      \"name\": \"后端系统时间展示\",\n      \"path\": \"/\",\n      \"module_id\": \"backend_system_time_management\",\n      \"description\": \"应用唯一页面，同时作为首页，采用侧边导航布局并启用页头、禁用页脚，面向 PC 终端。页面在加载时调用接口获取后端系统当前时间，并将接口返回的时间结果显示在页面上，供用户查看。页面为只读展示，不提供任何时间维护操作，也无筛选、分页等交互；页面不要求登录，不做权限限制。\"\n    }\n  ],\n  \"business_flows\": [\n    {\n      \"id\": \"view_backend_system_time\",\n      \"name\": \"查看后端系统时间\",\n      \"description\": \"用户在本应用首页查看后端系统当前时间的过程，体现后端系统时间展示模块的查看型规则：仅读取并展示接口返回的时间结果，不涉及任何数据维护。\",\n      \"steps\": [\n        \"用户通过 PC 终端访问应用，经侧边导航进入后端系统时间展示页面（应用首页）。\",\n        \"页面加载时向接口发起后端系统时间查询请求，后端基于数据库数据源返回系统当前时间。\",\n        \"页面展示接口返回的后端系统时间，用户查看该时间结果。\"\n      ]\n    }\n  ],\n  \"authentication_requirements\": {\n    \"enabled\": false,\n    \"sourceRefs\": []\n  },\n  \"authorization_requirements\": {\n    \"restrictedPages\": [],\n    \"restrictedOperations\": []\n  }\n}\n```",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}
