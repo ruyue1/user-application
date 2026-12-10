@@ -1,0 +1,917 @@
+{
+  "artifact_type": "technical-plan",
+  "architecture": {
+    "frontend": "基于单页应用生成页面、路由和 API 客户端。",
+    "backend": "后端技术栈固定为 Java8 + Springboot，提供真实 HTTP API、资源接口和业务契约实现。",
+    "data": "数据库固定使用 MySQL8，缓存固定使用 Redis。"
+  },
+  "entities": [
+    {
+      "id": "requirement_schedule",
+      "name": "需求排期",
+      "description": "存储研发需求在各实施组下的基准排期记录，用于评审台排期列表加载及审批通过后的排期回写。",
+      "fields": [
+        {
+          "label": "记录ID（唯一标识）",
+          "description": "整数记录标识，唯一标识一条需求在特定实施组下的排期记录。",
+          "name": "id",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "需求编号",
+          "description": "研发需求在全行内的唯一业务编号，不可修改。",
+          "name": "origin_code",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "需求名称",
+          "description": "研发需求的业务名称，简明表达业务目标。",
+          "name": "origin_name",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "受理状态",
+          "description": "需求的原始受理状态，如已受理、待评审、评审中等，用于派生需求状态。",
+          "name": "accept_status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "业务条线",
+          "description": "需求所属业务条线，优先使用需求自带条线，缺省按提出部门映射。",
+          "name": "business_line",
+          "type": "enum",
+          "required": false,
+          "enum_values": [
+            "零金",
+            "公金",
+            "风险合规",
+            "其他中后台"
+          ]
+        },
+        {
+          "label": "优先级",
+          "description": "需求业务优先级，缺省为中。",
+          "name": "priority",
+          "type": "enum",
+          "required": false,
+          "enum_values": [
+            "高",
+            "中",
+            "低"
+          ]
+        },
+        {
+          "label": "提出部门",
+          "description": "提出该研发需求的业务部门名称。",
+          "name": "origin_department",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "需求负责人",
+          "description": "需求的业务责任人，通常包含姓名或工号信息。",
+          "name": "origin_manager",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "需求对接人",
+          "description": "需求的业务联系人，通常包含姓名或工号信息。",
+          "name": "connect_person",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "对接部门",
+          "description": "与需求方对接的部门名称。",
+          "name": "connect_department",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "标签名称列表",
+          "description": "需求关联的业务标签集合，如重点等。",
+          "name": "tag_name",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "实施组",
+          "description": "承接该需求排期的研发实施团队名称，与需求编号共同构成排期快照粒度。",
+          "name": "implement_team",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "评审状态",
+          "description": "需求的评审状态，如评审通过等。",
+          "name": "review_status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "特性状态",
+          "description": "需求的研发特性状态，如开发中、排期中等。",
+          "name": "feature_status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "预计工作量",
+          "description": "该需求实施组的预计工作量，单位为人天，非负数值。",
+          "name": "tech_workload",
+          "type": "decimal",
+          "required": false
+        },
+        {
+          "label": "目标交付日",
+          "description": "评审确定的目标交付日期，作为超期判定与距目标交付工作日计算的基准。",
+          "name": "target_delivery_date",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "计划开始时间",
+          "description": "该需求在实施组下的计划开始日期（yyyy-MM-dd）。",
+          "name": "plan_start_time",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "计划结束时间",
+          "description": "该需求在实施组下的计划结束日期（yyyy-MM-dd）。",
+          "name": "plan_end_time",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "实施负责人",
+          "description": "该实施组承接此需求的实施负责人（姓名/工号）。",
+          "name": "implement_manager",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "实施负责人工作量",
+          "description": "实施负责人的排期工作量，单位为人天，非负数值。",
+          "name": "implement_manager_workload",
+          "type": "decimal",
+          "required": false
+        },
+        {
+          "label": "实施参与人",
+          "description": "该实施组的实施参与人列表，多人以英文逗号分隔，与成员排期起止时间、工作量及强约束字段按顺序一一对应。",
+          "name": "implement_member",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人工作量",
+          "description": "各实施参与人的工作量，以英文逗号分隔，与实施参与人下标顺序严格对齐。",
+          "name": "implement_member_workload",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人开始时间",
+          "description": "各实施参与人的排期开始日期（yyyy-MM-dd），以英文逗号分隔，与实施参与人下标顺序严格对齐。",
+          "name": "member_start_time",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人结束时间",
+          "description": "各实施参与人的排期结束日期（yyyy-MM-dd），以英文逗号分隔，与实施参与人下标顺序严格对齐。",
+          "name": "member_end_time",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人开始强制约束标记",
+          "description": "各实施参与人开始日期是否受强制约束的标记（如 Y/N），以英文逗号分隔，与实施参与人下标顺序严格对齐。",
+          "name": "member_start_force",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "参与人开始强制约束理由",
+          "description": "各实施参与人开始强制约束的理由说明，以 $ 分隔，与实施参与人下标顺序严格对齐。",
+          "name": "member_start_force_remark",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人结束强制约束标记",
+          "description": "各实施参与人结束日期是否受强制约束的标记（如 Y/N），以英文逗号分隔，与实施参与人下标顺序严格对齐。",
+          "name": "member_end_force",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "参与人结束强制约束理由",
+          "description": "各实施参与人结束强制约束的理由说明，以 $ 分隔，与实施参与人下标顺序严格对齐。",
+          "name": "member_end_force_remark",
+          "type": "long_text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "schedule_change_audit",
+      "name": "排期变更审核单",
+      "description": "存储排期调整提交审核的申请主记录，用于跟踪异步审批状态并识别处于审核中锁定状态的实施组。",
+      "fields": [
+        {
+          "label": "申请编号（唯一标识）",
+          "description": "排期变更审核申请的全局唯一编号，用于唯一标识单次排期变更审核记录并关联审核明细。",
+          "name": "apply_no",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "审核状态",
+          "description": "排期变更审核单的异步审批状态；提交成功初始为审核中，审批通过后回写排期并释放实施组锁定，审核驳回或已撤回则不修改数据并释放锁定。",
+          "name": "audit_status",
+          "type": "enum",
+          "required": true,
+          "enum_values": [
+            "审核中",
+            "审核通过",
+            "审核驳回",
+            "已撤回"
+          ]
+        },
+        {
+          "label": "变更说明",
+          "description": "本次排期变更调整的原因与说明文本。",
+          "name": "remark",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "提交时间",
+          "description": "排期变更审核申请的提交时间。",
+          "name": "submitted_at",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "label": "审核完成时间",
+          "description": "审批通过、驳回或撤回并释放实施组锁定的时间。",
+          "name": "audited_at",
+          "type": "datetime",
+          "required": false
+        },
+        {
+          "label": "受影响需求数",
+          "description": "本次提交审核涉及的需求总数，非负整数，用于审批展示与变更日志汇总。",
+          "name": "affected_requirement_count",
+          "type": "number",
+          "required": false
+        },
+        {
+          "label": "延期需求数",
+          "description": "本次提交审核中预计交付日相对基线延期的需求数量，非负整数，用于审批展示与变更日志汇总。",
+          "name": "delayed_requirement_count",
+          "type": "number",
+          "required": false
+        },
+        {
+          "label": "最大延期工作日",
+          "description": "本次提交审核中所有受影响需求的最大交付延期工作日数，非负整数，用于审批展示与变更日志汇总。",
+          "name": "max_delay_workdays",
+          "type": "number",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "schedule_change_audit_detail",
+      "name": "排期变更审核明细",
+      "description": "存储单次排期变更审核所涉及各需求与实施组的完整全员排期快照，用于审核期间暂存及审批通过后批量回写。",
+      "fields": [
+        {
+          "label": "记录ID（唯一标识）",
+          "description": "排期变更审核明细的整数记录标识，正整数，用于唯一标识单条审核明细快照。",
+          "name": "id",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "申请编号",
+          "description": "关联所属排期变更审核申请的唯一申请编号。",
+          "name": "apply_no",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "需求编号",
+          "description": "发起或受影响的需求编号，同一申请内与实施组联合唯一。",
+          "name": "origin_code",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "实施组",
+          "description": "该排期快照所属的研发实施组名称，同一申请内与需求编号联合唯一。",
+          "name": "implement_team",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "实施负责人",
+          "description": "该需求在当前实施组的实施负责人（姓名/工号）。",
+          "name": "implement_manager",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "计划开始时间",
+          "description": "该需求在当前实施组的计划开始日期（yyyy-MM-dd）。",
+          "name": "plan_start_time",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "计划结束时间",
+          "description": "该需求在当前实施组的计划结束日期（yyyy-MM-dd）。",
+          "name": "plan_end_time",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "实施负责人工作量",
+          "description": "实施负责人的工作量快照值。",
+          "name": "implement_manager_workload",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "实施参与人",
+          "description": "该实施组全量实施参与人列表（含本次未波及人员），多人以英文逗号分隔。",
+          "name": "implement_member",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人工作量",
+          "description": "实施参与人工作量列表，以英文逗号分隔，与实施参与人下标顺序严格一一对应。",
+          "name": "implement_member_workload",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人开始时间",
+          "description": "实施参与人排期开始日期列表，以英文逗号分隔，与实施参与人下标顺序严格一一对应。",
+          "name": "member_start_time",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人结束时间",
+          "description": "实施参与人排期结束日期列表，以英文逗号分隔，与实施参与人下标顺序严格一一对应。",
+          "name": "member_end_time",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人开始强制约束标记",
+          "description": "实施参与人开始时间是否强制约束的标记列表，以英文逗号分隔，与实施参与人下标顺序严格一一对应。",
+          "name": "member_start_force",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人开始强制约束理由",
+          "description": "实施参与人开始时间强制约束理由列表，以 $ 分隔，与实施参与人下标顺序严格一一对应。",
+          "name": "member_start_force_remark",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人结束强制约束标记",
+          "description": "实施参与人结束时间是否强制约束的标记列表，以英文逗号分隔，与实施参与人下标顺序严格一一对应。",
+          "name": "member_end_force",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "参与人结束强制约束理由",
+          "description": "实施参与人结束时间强制约束理由列表，以 $ 分隔，与实施参与人下标顺序严格一一对应。",
+          "name": "member_end_force_remark",
+          "type": "long_text",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "api_contracts": [
+    {
+      "id": "requirement_schedule",
+      "name": "需求排期",
+      "base_path": "/api/requirement-schedules",
+      "authentication": {
+        "required": false
+      },
+      "schemas": {
+        "RequirementScheduleListResponse": {
+          "type": "object",
+          "properties": {
+            "lockedTeams": {
+              "type": "array",
+              "description": "当前处于审核中锁定状态的实施组名称集合，命中该集合的实施组在前端禁用排期调整与提交审核入口。",
+              "items": {
+                "type": "string"
+              }
+            },
+            "list": {
+              "type": "array",
+              "description": "全量需求排期列表。",
+              "items": {
+                "$ref": "RequirementScheduleListItem"
+              }
+            }
+          },
+          "required": []
+        },
+        "RequirementScheduleListItem": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "整数记录标识，唯一标识一条需求在特定实施组下的排期记录。"
+            },
+            "originCode": {
+              "type": "string",
+              "description": "研发需求在全行内的唯一业务编号，不可修改。"
+            },
+            "originName": {
+              "type": "string",
+              "description": "研发需求的业务名称，简明表达业务目标。"
+            },
+            "acceptStatus": {
+              "type": "string",
+              "description": "需求的原始受理状态，如已受理、待评审、评审中等，用于派生需求状态。"
+            },
+            "businessLine": {
+              "type": "string",
+              "enum": [
+                "零金",
+                "公金",
+                "风险合规",
+                "其他中后台"
+              ],
+              "description": "需求所属业务条线，优先使用需求自带条线，缺省按提出部门映射。"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "高",
+                "中",
+                "低"
+              ],
+              "description": "需求业务优先级，缺省为中。"
+            },
+            "originDepartment": {
+              "type": "string",
+              "description": "提出该研发需求的业务部门名称。"
+            },
+            "originManager": {
+              "type": "string",
+              "description": "需求的业务责任人，通常包含姓名或工号信息。"
+            },
+            "connectPerson": {
+              "type": "string",
+              "description": "需求的业务联系人，通常包含姓名或工号信息。"
+            },
+            "connectDepartment": {
+              "type": "string",
+              "description": "与需求方对接的部门名称。"
+            },
+            "tagName": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "需求关联的业务标签名称列表，如重点等。"
+            },
+            "implementTeam": {
+              "type": "string",
+              "description": "承接该需求排期的研发实施团队名称，与需求编号共同构成排期快照粒度。"
+            },
+            "reviewStatus": {
+              "type": "string",
+              "description": "需求的评审状态，如评审通过等。"
+            },
+            "featureStatus": {
+              "type": "string",
+              "description": "需求的研发特性状态，如开发中、排期中等。"
+            },
+            "techWorkload": {
+              "type": "number",
+              "minimum": 0,
+              "description": "该需求实施组的预计工作量，单位为人天，非负数值。"
+            },
+            "targetDeliveryDate": {
+              "type": "string",
+              "format": "date",
+              "description": "评审确定的目标交付日期（yyyy-MM-dd），作为超期判定与距目标交付工作日计算的基准。"
+            },
+            "planStartTime": {
+              "type": "string",
+              "format": "date",
+              "description": "该需求在实施组下的计划开始日期（yyyy-MM-dd）。"
+            },
+            "planEndTime": {
+              "type": "string",
+              "format": "date",
+              "description": "该需求在实施组下的计划结束日期（yyyy-MM-dd）。"
+            },
+            "implementManager": {
+              "type": "string",
+              "description": "该实施组承接此需求的实施负责人（姓名/工号）。"
+            },
+            "implementManagerWorkload": {
+              "type": "number",
+              "minimum": 0,
+              "description": "实施负责人的排期工作量，单位为人天，非负数值。"
+            },
+            "implementMember": {
+              "type": "string",
+              "description": "该实施组的实施参与人列表，多人以英文逗号分隔，与成员排期起止时间、工作量及强约束字段按顺序一一对应。"
+            },
+            "implementMemberWorkload": {
+              "type": "string",
+              "description": "各实施参与人的工作量，以英文逗号分隔，与实施参与人下标顺序严格对齐。"
+            },
+            "memberStartTime": {
+              "type": "string",
+              "description": "各实施参与人的排期开始日期（yyyy-MM-dd），以英文逗号分隔，与实施参与人下标顺序严格对齐。"
+            },
+            "memberEndTime": {
+              "type": "string",
+              "description": "各实施参与人的排期结束日期（yyyy-MM-dd），以英文逗号分隔，与实施参与人下标顺序严格对齐"
+            },
+            "memberStartForce": {
+              "type": "string",
+              "description": "各实施参与人开始日期是否受强制约束的标记（如 Y/N），以英文逗号分隔，与实施参与人下标顺序严格对齐"
+            },
+            "memberStartForceRemark": {
+              "type": "string",
+              "description": "各实施参与人开始强制约束的理由说明，以 $ 分隔，与实施参与人下标顺序严格对齐"
+            },
+            "memberEndForce": {
+              "type": "string",
+              "description": "各实施参与人结束日期是否受强制约束的标记（如 Y/N），以英文逗号分隔，与实施参与人下标顺序严格对齐"
+            },
+            "memberEndForceRemark": {
+              "type": "string",
+              "description": "各实施参与人结束强制约束的理由说明，以 $ 分隔，与实施参与人下标顺序严格对齐"
+            }
+          },
+          "required": []
+        },
+        "SubmitScheduleAuditRequest": {
+          "type": "object",
+          "properties": {
+            "remark": {
+              "type": "string",
+              "description": "本次排期变更调整的原因与说明文本。"
+            },
+            "affectedRequirementCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "本次提交审核涉及的需求总数，非负整数。"
+            },
+            "delayedRequirementCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "本次提交审核中预计交付日相对基线延期的需求数量，非负整数。"
+            },
+            "maxDelayWorkdays": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "本次提交审核中所有受影响需求的最大交付延期工作日数，非负整数。"
+            },
+            "details": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "ScheduleAuditDetailSnapshot"
+              },
+              "description": "待回写的排期快照集合，每个元素为一个需求与实施组的完整全员快照，按需求编号与实施组去重。"
+            }
+          },
+          "required": [
+            "details"
+          ]
+        },
+        "ScheduleAuditDetailSnapshot": {
+          "type": "object",
+          "properties": {
+            "originCode": {
+              "type": "string",
+              "description": "需求编号（发起或受影响项目），同一申请内与实施组联合唯一"
+            },
+            "implementTeam": {
+              "type": "string",
+              "description": "实施组名称，同一申请内与需求编号联合唯一"
+            },
+            "implementManager": {
+              "type": "string",
+              "description": "实施负责人（姓名/工号）"
+            },
+            "planStartTime": {
+              "type": "string",
+              "format": "date",
+              "description": "计划开始时间（yyyy-MM-dd）"
+            },
+            "planEndTime": {
+              "type": "string",
+              "format": "date",
+              "description": "计划结束时间（yyyy-MM-dd）"
+            },
+            "implementManagerWorkload": {
+              "type": "string",
+              "description": "实施负责人工作量快照值"
+            },
+            "implementMember": {
+              "type": "string",
+              "description": "该实施组全量实施参与人列表（含未波及人员），多人以英文逗号分隔"
+            },
+            "implementMemberWorkload": {
+              "type": "string",
+              "description": "实施参与人工作量列表，以英文逗号分隔，与 implementMember 下标顺序严格对齐"
+            },
+            "memberStartTime": {
+              "type": "string",
+              "description": "实施参与人排期开始日期列表，以英文逗号分隔，与 implementMember 下标顺序严格对齐"
+            },
+            "memberEndTime": {
+              "type": "string",
+              "description": "实施参与人排期结束日期列表，以英文逗号分隔，与 implementMember 下标顺序严格对齐"
+            },
+            "memberStartForce": {
+              "type": "string",
+              "description": "实施参与人开始时间强制约束标记列表，以英文逗号分隔，与 implementMember 下标顺序严格对齐"
+            },
+            "memberStartForceRemark": {
+              "type": "string",
+              "description": "实施参与人开始时间强制约束理由列表，以 $ 分隔，与 implementMember 下标顺序严格对齐"
+            },
+            "memberEndForce": {
+              "type": "string",
+              "description": "实施参与人结束时间强制约束标记列表，以英文逗号分隔，与 implementMember 下标顺序严格对齐"
+            },
+            "memberEndForceRemark": {
+              "type": "string",
+              "description": "实施参与人结束时间强制约束理由列表，以 $ 分隔，与 implementMember 下标顺序严格对齐"
+            }
+          },
+          "required": [
+            "originCode",
+            "implementTeam"
+          ]
+        },
+        "SubmitScheduleAuditResponse": {
+          "type": "object",
+          "properties": {
+            "applyNo": {
+              "type": "string",
+              "description": "排期变更审核申请的全局唯一申请编号"
+            },
+            "auditStatus": {
+              "type": "string",
+              "enum": [
+                "审核中",
+                "审核通过",
+                "审核驳回",
+                "已撤回"
+              ],
+              "description": "排期变更审核状态，提交成功时固定为“审核中”"
+            }
+          },
+          "required": []
+        },
+        "PageResult": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "总记录数"
+            },
+            "current": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "当前页码"
+            },
+            "pageSize": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "每页条数"
+            },
+            "list": {
+              "type": "array",
+              "items": {
+                "$ref": "ScheduleChangeAuditListItem"
+              },
+              "description": "当前页排期变更审核单列表"
+            }
+          },
+          "required": []
+        },
+        "ScheduleChangeAuditListItem": {
+          "type": "object",
+          "properties": {
+            "applyNo": {
+              "type": "string",
+              "description": "申请编号，排期变更审核申请的全局唯一编号。"
+            },
+            "auditStatus": {
+              "type": "string",
+              "enum": [
+                "审核中",
+                "审核通过",
+                "审核驳回",
+                "已撤回"
+              ],
+              "description": "审核状态。"
+            },
+            "remark": {
+              "type": "string",
+              "description": "本次排期变更调整的原因与说明文本。"
+            },
+            "submittedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "排期变更审核申请的提交时间。"
+            },
+            "auditedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "审批通过、驳回或撤回并释放实施组锁定的时间。"
+            },
+            "affectedRequirementCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "本次提交审核涉及的需求总数，非负整数。"
+            },
+            "delayedRequirementCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "本次提交审核中预计交付日相对基线延期的需求数量，非负整数。"
+            },
+            "maxDelayWorkdays": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "本次提交审核中所有受影响需求的最大交付延期工作日数，非负整数。"
+            }
+          },
+          "required": []
+        }
+      },
+      "endpoints": [
+        {
+          "id": "requirement_schedule.listSchedules",
+          "name": "查询需求排期列表",
+          "method": "GET",
+          "path": "/api/requirement-schedules",
+          "summary": "不分页查询全量需求排期列表，并实时返回当前处于审核中锁定状态的实施组集合 lockedTeams。",
+          "parameters": [],
+          "request_schema_ref": null,
+          "response_schema_ref": "RequirementScheduleListResponse",
+          "error_codes": [
+            "INTERNAL_ERROR"
+          ],
+          "authentication": {
+            "required": false
+          }
+        },
+        {
+          "id": "requirement_schedule.submitAudit",
+          "name": "提交排期变更审核",
+          "method": "POST",
+          "path": "/api/requirement-schedules/submit-audit",
+          "summary": "提交发起组及所有受影响需求与实施组的完整全员排期快照进入异步审核并锁定相关实施组，返回申请编号 applyNo 与审核状态 auditStatus。",
+          "parameters": [],
+          "request_schema_ref": "SubmitScheduleAuditRequest",
+          "response_schema_ref": "SubmitScheduleAuditResponse",
+          "error_codes": [
+            "VALIDATION_ERROR",
+            "DUPLICATE_SCHEDULE_SNAPSHOT",
+            "TEAM_LOCKED",
+            "INTERNAL_ERROR"
+          ],
+          "authentication": {
+            "required": false
+          }
+        },
+        {
+          "id": "requirement_schedule.listAudits",
+          "name": "查询排期变更审核日志列表",
+          "method": "GET",
+          "path": "/api/requirement-schedules/audits",
+          "summary": "分页查询排期变更审核单历史记录，按提交时间倒序返回申请编号、审核状态、提交时间及影响汇总信息，用于变更日志追溯展示。",
+          "parameters": [
+            {
+              "name": "current",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 1,
+                "description": "当前页码，默认值为 1。"
+              }
+            },
+            {
+              "name": "pageSize",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 20,
+                "description": "每页条数，默认值为 20。"
+              }
+            }
+          ],
+          "request_schema_ref": null,
+          "response_schema_ref": "PageResult",
+          "error_codes": [
+            "VALIDATION_ERROR",
+            "INTERNAL_ERROR"
+          ],
+          "authentication": {
+            "required": false
+          }
+        }
+      ],
+      "entity_ids": [
+        "requirement_schedule",
+        "schedule_change_audit",
+        "schedule_change_audit_detail"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "rd_schedule_review_workbench",
+      "references": {
+        "endpoint_dependencies": [
+          {
+            "endpoint_id": "requirement_schedule.listSchedules",
+            "usage": "加载全量研发需求排期数据及当前处于审核中锁定状态的实施组集合，用于初始化工作台甘特图、统计指标、已确认基线及锁定组置灰控制",
+            "trigger": "页面初始加载时调用；确认回写并提交排期变更审核成功后刷新全量排期与锁定实施组状态时调用",
+            "required_for_initial_load": true
+          },
+          {
+            "endpoint_id": "requirement_schedule.submitAudit",
+            "usage": "将发起组及所有受影响需求与实施组的完整全员排期快照去重后提交异步审核并锁定相关实施组，返回申请编号与审核状态",
+            "trigger": "在排期变更影响分析弹窗中点击“确认并回写并提交审批”触发确认回写并提交审批动作时调用",
+            "required_for_initial_load": false
+          },
+          {
+            "endpoint_id": "requirement_schedule.listAudits",
+            "usage": "分页查询按提交时间倒序排列的排期变更审核单历史记录及影响汇总，用于变更日志追溯展示",
+            "trigger": "点击顶部“变更日志”按钮打开排期变更日志弹窗时调用；提交排期变更审核成功后刷新历史变更日志时调用",
+            "required_for_initial_load": false
+          }
+        ],
+        "action_implementations": [
+          {
+            "actionId": "confirm_writeback_and_submit",
+            "endpointId": "requirement_schedule.submitAudit"
+          }
+        ]
+      }
+    }
+  ],
+  "authorization_manifest": {
+    "schema_version": "authorization-manifest.v3",
+    "resources": [],
+    "bindings": {
+      "pages": [],
+      "actions": [],
+      "endpoints": []
+    },
+    "systemAuthorization": {
+      "adminRoleSeedKey": "",
+      "managementResourceKey": ""
+    },
+    "defaultRoleAuthorization": {
+      "roles": [],
+      "roleResourceGrants": []
+    },
+    "fingerprint": "sha256:322b4621177476bce45b77aeec3acf6bf4bb9ae05e952dcb8e69b82efbb03adc"
+  },
+  "sourceConfigRevision": 2,
+  "product_plan_sha256": "312b1a2e76ee48e71e46e2b0525d095c1e230c6b50d6c2f3d6b16f66bff674c9",
+  "ui_designs_sha256": "d24b5ec5e4cb64fc9ed1262e76a46cce46400ca1e5d770ec59a0b0ab7bfaab4f",
+  "confirmation_status": "confirmed"
+}

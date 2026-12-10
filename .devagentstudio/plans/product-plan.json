@@ -1,0 +1,372 @@
+{
+  "schema_version": "product-plan.v5",
+  "version": "0.1.0",
+  "generated_at": "2026-12-10T12:39:11.683883+00:00",
+  "requirement_spec_sha256": "ae50d4cfb384c730738f7baf9d5fe063fc307dbe347a0de82c62a72dfb07fd8f",
+  "app": {
+    "name": "研发需求排期评审台",
+    "summary": "面向西安分行数字金融委员会及研发实施团队的研发需求排期评审与调整工作台。以“研发人员 + 工作日”为管理主线，通过统一甘特图展示研发团队分组、人员排期、冲突与风险，支持多条件筛选、需求详情查看、排期试算与增删拆换人、自动顺排与相邻段合并、变更回退、基线影响分析、确认回写与异步审批提交（含审核中实施组锁定）、变更日志追溯以及 JSON/CSV 数据导入导出。"
+  },
+  "business_flows": [
+    {
+      "name": "研发排期加载与初始化计算流程",
+      "steps": [
+        "加载研发需求排期列表数据及当前处于“审核中”的锁定实施组集合（lockedTeams），无远端或本地有效缓存时加载内置排期数据。",
+        "剔除全部排期段均在“今天”之前结束的历史需求，保留进行中、今天交付及未来需求。",
+        "按统一工作日日历重算各排期段工作量，生成排期编号、派生需求状态、预计交付日、人员冲突标记及封网上线投产子段。",
+        "首次加载时建立对应的已确认基线，渲染统计指标、团队分组甘特图，并对处于审核中锁定状态的实施组禁用调整与提交入口。"
+      ],
+      "id": "rd_schedule_initialization_flow",
+      "description": "进入评审台时加载排期数据与锁定状态，并完成工作日口径下的全量派生指标初始化。"
+    },
+    {
+      "name": "研发排期调整推演与试算流程",
+      "steps": [
+        "通过关键词与多维筛选条件、人员时间轴及右侧需求详情侧栏定位待评审的需求与排期段。",
+        "对未锁定实施组的普通排期段发起编辑试算、新增排期段、手动拆分、删除或全员自动顺排操作。",
+        "在编辑试算弹窗中即时查看试算起止日期、交付变化、人员重叠、强约束警告及封网上线子段影响。",
+        "确认应用候选方案至当前工作副本，系统执行涉及人员的改期顺排与相邻排期自动合并，重算交付日期、排期编号、冲突与影响清单，不更新已确认基线。",
+        "如需修正，可执行逐步撤销（最多 60 步）、单段修改撤回或放弃全部未确认变更恢复至最近基线。"
+      ],
+      "id": "rd_schedule_adjustment_simulation_flow",
+      "description": "需求管理岗或研发实施团队在当前工作副本上进行排期定位、调整试算、顺排合并及必要时的回退。"
+    },
+    {
+      "name": "研发排期影响分析、确认回写与异步审批流程",
+      "steps": [
+        "点击底部变更提示条或顶部“确认并回写”打开影响分析弹窗，查看受影响需求数、延期项、最大延期工作日、超出目标交付数及逐项风险明细。",
+        "由需求评审委员基于影响分析结果作出延期、超期与资源取舍决策，确认后点击确认回写并提交审批。",
+        "系统收集发起组及所有受影响“需求+实施组”的完整全员排期快照并按（需求编号、实施组）去重，提交排期变更审核并生成申请编号。",
+        "提交成功后，涉及实施组进入“审核中”锁定状态，前端禁用其再次调整；本地更新工作基线、清空撤销栈、生成变更日志并展示审批单与节点进度。",
+        "审批流按“需求评审委员 → 研发负责人 → 发布执行”推进；审批通过后由后端批量回写排期数据并释放实施组锁定，审批驳回或撤回则不修改数据并释放锁定。"
+      ],
+      "id": "rd_schedule_impact_review_approval_flow",
+      "description": "评审排期调整影响，确认后提交变更审核并锁定相关实施组，记录日志并等待审批结果。"
+    },
+    {
+      "name": "研发排期台账导入导出流程",
+      "steps": [
+        "点击顶部“导出”打开数据导出与导入弹窗。",
+        "按需导出当前全量工作副本的 JSON 文件用于系统回灌，或导出 18 列 UTF-8 编码的 CSV 明细文件用于 Excel 分析与评审材料上报。",
+        "如需导入外部排期，选择 JSON 排期文件触发导入，校验通过后整体替换当前工作副本（保留原基线与撤销机会），清空筛选与选中状态并重算全部派生字段与影响差异。"
+      ],
+      "id": "rd_schedule_data_exchange_flow",
+      "description": "通过 JSON 和 CSV 文件实现排期台账的上报同步与外部数据导入。"
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "rd_schedule_review_workbench",
+      "name": "研发需求排期评审台",
+      "path": "/page/rd-schedule-review-workbench",
+      "module_id": "rd_schedule_overview",
+      "description": "应用唯一主页面，采用全视口高度工作台布局，自上而下依次为顶部应用栏（应用标识与标题、在排团队/人数/需求概览、撤销、放弃变更、变更日志、导出、带变更数量徽标的确认并回写按钮）、六项统计指标卡片区、筛选与视图工具栏（关键词搜索、六个下拉筛选器、实时命中汇总、重置筛选、自动顺排、定位今天、时间轴缩放）、可横纵向独立滚动的人员排期甘特图主区域（固定左侧人员栏与吸顶工作日表头，支持团队分组、分轨展示、冲突/变更/强约束/封网/上线子段标识、审核中锁定实施组置灰禁用，不支持拖拽改期）、右侧抽屉式需求详情侧栏（展示基本信息、业务属性、交付信息、本次调整影响及排期明细操作），以及底部变更提示条（展示变更汇总、查看影响明细与确认并回写入口）。页面内嵌以下弹窗（不作为独立路由）：编辑排期段·试算弹窗、新增排期段弹窗、拆分排期段弹窗、删除排期段确认弹窗、放弃变更确认弹窗、排期变更影响分析弹窗、排期变更审批展示弹窗、排期变更日志弹窗、导出与导入 JSON/CSV 排期数据弹窗。支持点击选中、悬停联动高亮、双击普通色块编辑，以及 Escape、Ctrl/Command+Z、Delete/Backspace 快捷键。",
+      "goal": "在同一工作台内完成研发人员排期全局查看、多维筛选定位、候选排期调整试算与自动顺排、基线影响分析、确认回写与异步审批提交、变更日志追溯及排期台账导入导出。",
+      "information_items": [
+        {
+          "itemId": "header_overview",
+          "label": "顶部工作台概览",
+          "description": "展示应用标识与名称、在排团队数、参与人数、需求总数，以及“确认并回写”按钮上的待确认变更需求数量徽标。"
+        },
+        {
+          "itemId": "kpi_summary_cards",
+          "label": "六项统计指标",
+          "description": "展示当前筛选口径下的需求总数（含实施中/排期中/待评审及条线分布）、排期段数（含多人协同需求数）、总工作量（含参与人数与人均人天）、本季交付需求数，以及全量口径下的人员排期冲突段对数和待确认变更需求数（含延期项数、最大延期工作日或筛选范围超期需求数）。"
+        },
+        {
+          "itemId": "filter_hit_summary",
+          "label": "筛选命中汇总",
+          "description": "实时展示当前多维筛选条件命中的需求数、排期段数及去重后的实施人数。"
+        },
+        {
+          "itemId": "gantt_schedule_board",
+          "label": "人员排期甘特图",
+          "description": "按零售应用组、批发应用组、中后台应用组固定顺序展示团队分组汇总（团队名称、人数、段数、人天合计）与人员行（姓名标识、姓名、承接需求数、段数、人天数），配合跳过周末与法定节假日的工作日时间轴展示需求色块、今天标线、不可排期区、封网斜纹带、同人重叠分轨、人员冲突红框感叹号、待确认变更紫色虚线、强约束锁标识、自动生成的绿色虚线上线投产段，以及审核中锁定实施组的置灰禁用状态。"
+        },
+        {
+          "itemId": "requirement_detail_panel",
+          "label": "右侧需求详情侧栏",
+          "description": "展示选中需求的基本信息（编号、名称、派生状态、优先级、段数、人数）、业务属性（条线、部门、需求负责人、需求对接人、实施组、总工作量）、交付信息（目标交付日、预计交付日、超期或距目标交付工作日）、本次调整影响（变更类型及交付变化）及排期明细（排期编号、实施人、角色、实施组、起止日期、工作日数、工作量、强约束及修改/拆分/自动上线标记）。"
+        },
+        {
+          "itemId": "bottom_change_bar",
+          "label": "底部变更提示条",
+          "description": "无变更时提示当前排期与已确认基线一致；存在未确认变更时展示变更需求数、延期需求数、最大延期工作日及示例需求。"
+        },
+        {
+          "itemId": "impact_analysis_summary",
+          "label": "排期变更影响分析",
+          "description": "在影响分析弹窗中展示受影响需求数、交付延期数、最大延期工作日、超出目标交付数，以及按风险优先级排序的逐项影响明细（需求编号、名称与变化段数、变更类型、原交付日、新交付日、变化工作日、影响人员、风险标签）。"
+        },
+        {
+          "itemId": "approval_and_change_logs",
+          "label": "审批进度与历史变更日志",
+          "description": "在审批展示弹窗中展示申请编号、提交时间、回写汇总、影响明细及审批节点状态（发起排期变更申请 → 需求评审委员审批 → 研发负责人审批 → 发布执行排期）；在变更日志弹窗中按时间倒序展示最近 40 次历史回写记录及变更摘要。"
+        }
+      ],
+      "actions": [
+        {
+          "actionId": "filter_schedules",
+          "name": "组合筛选排期",
+          "description": "输入关键词或组合选择业务条线、需求部门、具体需求、实施组、派生需求状态、风险类型，按交集过滤展示的排期。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "甘特图、筛选命中汇总及跟随筛选的统计指标实时更新，不修改排期数据；若当前选中需求被筛除则自动取消选中并收起详情侧栏；无匹配数据时显示空状态提示。"
+          }
+        },
+        {
+          "actionId": "reset_filters",
+          "name": "重置筛选",
+          "description": "一键清空关键词并将六个下拉筛选器恢复为默认值。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "恢复全量排期展示并更新统计指标与命中汇总，隐藏重置筛选按钮。"
+          }
+        },
+        {
+          "actionId": "locate_today",
+          "name": "定位今天",
+          "description": "将甘特图时间轴水平滚动至“今天”附近的可视区域。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "甘特图平滑滚动至今天标线附近。"
+          }
+        },
+        {
+          "actionId": "zoom_timeline",
+          "name": "缩放时间轴",
+          "description": "在每工作日 8、10、12、14、17、20、24、30 像素档位间缩小或放大时间轴。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "时间轴显示密度及当前每工作日像素宽度实时更新，不改变排期日期和工作量。"
+          }
+        },
+        {
+          "actionId": "select_schedule_segment",
+          "name": "选中需求与排期段",
+          "description": "点击甘特色块或需求详情侧栏中的排期行，聚焦查看该需求及其关联排期段。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "高亮同需求所有排期色块并弱化其他需求，以同色虚线连接关联段，打开或同步更新右侧需求详情侧栏。"
+          }
+        },
+        {
+          "actionId": "close_detail_panel",
+          "name": "关闭需求详情侧栏",
+          "description": "点击侧栏关闭按钮或按 Escape 键收起右侧需求详情侧栏。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "取消当前需求与排期段选中状态，收起右侧需求详情侧栏并恢复甘特图常规显示。"
+          }
+        },
+        {
+          "actionId": "open_edit_segment_dialog",
+          "name": "打开编辑排期段试算弹窗",
+          "description": "双击未锁定实施组的普通甘特色块或点击侧栏编辑按钮，进入该排期段的编辑与即时试算界面。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "打开“编辑排期段 · 试算”弹窗，展示当前段参照信息及可编辑的实施人员、开始日期、工作量与“不涉及上线投产”选项。"
+          }
+        },
+        {
+          "actionId": "apply_segment_edit",
+          "name": "确认应用排期段编辑",
+          "description": "在编辑试算弹窗中查看试算起止日期、交付变化、人员重叠、强约束警告与封网上线提示后，确认将调整应用至当前工作副本。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "更新当前工作副本，同步人员所属实施组，对涉及人员执行改期顺排与相邻排期自动合并，重算预计交付日、排期编号、冲突与封网上线子段，并保存撤销快照（不更新已确认基线）。"
+          }
+        },
+        {
+          "actionId": "open_add_segment_dialog",
+          "name": "打开新增排期段弹窗",
+          "description": "点击右侧需求详情侧栏中的“新增排期段”按钮，为当前需求增加新的排期段。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "打开“新增排期段”弹窗，展示实施人员、角色、开始日期与结束日期输入项。"
+          }
+        },
+        {
+          "actionId": "confirm_add_segment",
+          "name": "确认新增排期段",
+          "description": "校验起止日期非空、不早于排期下限且结束日不早于开始日后，为当前需求新增排期段。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "将新排期段写入当前工作副本，按工作日计算工作量，对重叠排期执行顺延或避让拆分并执行相邻段合并，更新甘特图、侧栏明细与影响清单。"
+          }
+        },
+        {
+          "actionId": "open_split_segment_dialog",
+          "name": "打开拆分排期段弹窗",
+          "description": "对不少于 2 个工作日的未锁定普通排期段点击拆分按钮，进入手动拆分配置与预览。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "若原段不少于 2 个工作日则打开“拆分排期段”弹窗并实时预览两段日期、工作量与预计排期编号；若不足 2 个工作日则提示无法拆分。"
+          }
+        },
+        {
+          "actionId": "confirm_split_segment",
+          "name": "确认拆分排期段",
+          "description": "按有效工作日拆分日将原排期段拆分为两段，沿用原实施人、团队与角色并标记为手动拆分。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "原段拆分为两段并锁定防自动合并，更新当前工作副本、排期编号及影响清单，并保存撤销快照。"
+          }
+        },
+        {
+          "actionId": "delete_schedule_segment",
+          "name": "删除排期段",
+          "description": "点击普通段行内删除按钮或选中后按 Delete/Backspace 键发起删除，在确认弹窗查看影响后确认删除。",
+          "requiresConfirmation": true,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "若需求仅剩一段则提示禁止删除；否则删除该段并尝试将人员后续排期前贴补位、执行相邻段合并，重算交付日、排期编号与影响清单。"
+          }
+        },
+        {
+          "actionId": "auto_compact_schedules",
+          "name": "全员自动顺排",
+          "description": "点击工具栏“自动顺排”按钮，对全量未锁定人员的排期按原顺序压实并合并相邻段。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "消除同人重叠与空档并保持各段工作日工作量，执行全员相邻排期合并，更新甘特图、冲突与影响分析；有变化时保存撤销快照并短暂高亮受影响段，无变化时提示无需调整。"
+          }
+        },
+        {
+          "actionId": "undo_last_change",
+          "name": "撤销上一步",
+          "description": "点击顶部“撤销”按钮或按 Ctrl/Command+Z 快捷键恢复上一步工作副本状态。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "工作副本回退至上一步快照（最多支持 60 步），甘特图、详情侧栏与影响清单同步刷新；无历史快照时按钮禁用。"
+          }
+        },
+        {
+          "actionId": "revert_segment_change",
+          "name": "撤回此段修改",
+          "description": "在已修改的普通段行内或编辑弹窗中点击撤回，恢复该段至基线状态。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "若该段修改为最近一步操作则整笔回滚连带顺排，否则恢复该段相对基线的起止日期、工作量、实施人及团队；与基线一致时提示无需撤回。"
+          }
+        },
+        {
+          "actionId": "discard_all_changes",
+          "name": "放弃全部未确认变更",
+          "description": "点击顶部“放弃变更”按钮，在二次确认弹窗确认后整体恢复至最近已确认基线。",
+          "requiresConfirmation": true,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "丢弃全部未确认调整，恢复当前工作副本至最近已确认基线并清空撤销栈，底部提示恢复为与基线一致。"
+          }
+        },
+        {
+          "actionId": "open_impact_analysis",
+          "name": "查看变更影响明细",
+          "description": "点击顶部“确认并回写”、底部“查看影响明细”或底部“确认并回写”打开排期变更影响分析弹窗。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "存在待回写变更时打开“排期变更影响分析”弹窗展示汇总指标与逐项风险明细；无变更时仅提示当前无待回写变更。"
+          }
+        },
+        {
+          "actionId": "confirm_writeback_and_submit",
+          "name": "确认回写并提交审批",
+          "description": "在影响分析弹窗中确认评审决策并提交排期变更审核。",
+          "requiresConfirmation": true,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "收集发起组及所有受影响“需求+实施组”的完整全员快照并去重提交审核，生成申请编号，涉及实施组进入“审核中”锁定状态并禁用再次调整；更新本地工作基线、清空撤销栈、生成变更日志并打开审批展示弹窗。"
+          }
+        },
+        {
+          "actionId": "open_change_logs",
+          "name": "查看变更日志",
+          "description": "点击顶部“变更日志”按钮查看历史回写记录与逐项变更摘要。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "打开“排期变更日志”弹窗，按时间倒序展示最近 40 次回写记录卡片及变更摘要；无记录时展示空状态。"
+          }
+        },
+        {
+          "actionId": "open_data_exchange_dialog",
+          "name": "打开导出与导入弹窗",
+          "description": "点击顶部“导出”按钮打开排期数据导出与导入弹窗。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "interface",
+            "expectedResult": "打开“导出排期数据”弹窗，展示 JSON 导出、CSV 导出与 JSON 文件导入入口。"
+          }
+        },
+        {
+          "actionId": "export_schedule_json",
+          "name": "导出排期 JSON",
+          "description": "导出当前全量工作副本的 JSON 文件用于系统回灌或备份。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "触发下载包含业务日期命名的全量工作副本 JSON 文件（不受当前筛选条件影响）。"
+          }
+        },
+        {
+          "actionId": "export_schedule_csv",
+          "name": "导出排期明细 CSV",
+          "description": "按排期段平铺导出全量工作副本的 18 列 UTF-8 编码 CSV 明细文件。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "触发下载包含业务日期命名的 18 列排期明细 CSV 文件，便于 Excel 分析与评审材料上报。"
+          }
+        },
+        {
+          "actionId": "import_schedule_json",
+          "name": "导入排期 JSON",
+          "description": "选择外部 JSON 排期文件导入并替换当前工作副本。",
+          "requiresConfirmation": false,
+          "behavior": {
+            "type": "business",
+            "expectedResult": "校验通过后整体替换当前工作副本（保留原已确认基线与撤销机会），清空选中状态与筛选条件，重算全部派生字段与影响差异；解析或校验失败时给出错误提示。"
+          }
+        }
+      ],
+      "navigation_targets": [],
+      "acceptance_criteria": [
+        "进入工作台时自动剔除全部排期段均早于“今天”结束的历史需求，按统一工作日日历计算工作量、排期编号、派生需求状态、预计交付日、人员冲突及封网上线投产子段，并将处于“审核中”锁定状态的实施组置灰且禁用调整与提交入口。",
+        "关键词及六个下拉筛选器支持组合取交集过滤，实时更新命中汇总与统计指标；当前选中需求被筛除时自动收起右侧详情侧栏；点击“重置筛选”恢复全量展示。",
+        "甘特图按零售应用组、批发应用组、中后台应用组固定顺序分组展示，支持定位今天、8 至 30 像素多档位缩放、点击选中高亮关联段、悬停联动侧栏高亮及双击未锁定普通色块进入编辑试算，不支持拖拽改期。",
+        "编辑试算、新增、手动拆分、删除及全员自动顺排均只修改当前工作副本而不更新已确认基线；应用调整后自动执行改期顺排、相邻同需求同人同角色同组无空档排期合并（手动拆分段除外）及封网上线子段维护，并支持最多 60 步撤销、单段修改撤回与放弃全部未确认变更。",
+        "影响分析弹窗准确汇总受影响需求数、延期项、最大延期工作日、超出目标交付数及逐项风险标签；确认回写并提交审批后生成申请编号，锁定涉及实施组，更新工作基线、清空撤销栈、记录变更日志并展示审批单与节点进度。",
+        "支持全量工作副本 JSON 导出、18 列 UTF-8 编码 CSV 明细导出及 JSON 导入替换工作副本并自动重算派生指标与影响差异。"
+      ],
+      "_change_status": "added"
+    }
+  ],
+  "authorizationTargets": {
+    "pageRules": [],
+    "operationRules": []
+  },
+  "product_acceptance_criteria": [
+    "工作台严格以“研发人员 + 工作日”为统一计算口径，跳过周末与法定节假日、纳入调休上班日，确保各排期段工作量等于区间内工作日数，预计交付日取全部排期段（含封网自动生成的上线投产子段）的最晚结束日。",
+    "所有排期调整推演均在当前工作副本中进行，与已确认基线隔离；用户可随时通过逐步撤销、单段撤回或放弃变更回退未确认调整。",
+    "确认回写并提交审核时，按（需求编号、实施组）去重收集发起组及所有受影响组的完整全员快照，提交后锁定涉及实施组防止重复调整，并提供审批单节点展示及最近 40 次变更日志追溯。",
+    "支持无筛选限制的全量排期 JSON/CSV 导出以及外部 JSON 导入，导入后保留原基线并自动重算全部派生字段与变更影响。"
+  ],
+  "confirmation_status": "confirmed"
+}

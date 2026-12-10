@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceBranch": "v_ooo_1",
+  "changeId": null,
+  "writtenAt": "2026-12-10T12:50:25.077511+00:00",
+  "pages": {
+    "rd_schedule_review_workbench": "added"
+  },
+  "entities": {
+    "requirement_schedule": "added",
+    "schedule_change_audit": "added",
+    "schedule_change_audit_detail": "added"
+  },
+  "endpoints": {
+    "requirement_schedule": {
+      "requirement_schedule.listSchedules": "added",
+      "requirement_schedule.submitAudit": "added",
+      "requirement_schedule.listAudits": "added"
+    }
+  }
+}
