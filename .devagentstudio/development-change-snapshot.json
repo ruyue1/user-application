@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "sourceBranch": "v_xafh_1",
+  "changeId": null,
+  "writtenAt": "2026-12-11T01:37:13.485849+00:00",
+  "pages": {
+    "research_development_requirement_schedule_review_console": "added"
+  },
+  "entities": {
+    "requirement_schedule": "added",
+    "requirement_schedule_segment": "added",
+    "schedule_audit_application": "added",
+    "schedule_audit_snapshot": "added"
+  },
+  "endpoints": {
+    "requirement_schedule": {
+      "requirement_schedule.list": "added",
+      "requirement_schedule.submit_audit": "added"
+    }
+  }
+}

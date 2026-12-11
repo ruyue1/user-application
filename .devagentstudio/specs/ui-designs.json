@@ -1,0 +1,321 @@
+{
+  "schema_version": "ui-manifest.v3",
+  "confirmation_status": "confirmed",
+  "product_plan_sha256": "f2b9356938f6b4d9aa78aefb8d374b0635cbf9cb5f0392a4ddd5d7bde4d40435",
+  "pages": [
+    {
+      "pageId": "research_development_requirement_schedule_review_console",
+      "page_key": "ResearchDevelopmentRequirementScheduleReviewConsole",
+      "preview_path": "/page/research-development-requirement-schedule-review-console",
+      "code_path": "",
+      "status": "generation_failed",
+      "bindings": {
+        "actions": [
+          {
+            "actionId": "search",
+            "controlIds": []
+          },
+          {
+            "actionId": "filter_business_line",
+            "controlIds": []
+          },
+          {
+            "actionId": "filter_department",
+            "controlIds": []
+          },
+          {
+            "actionId": "filter_requirement",
+            "controlIds": []
+          },
+          {
+            "actionId": "filter_team",
+            "controlIds": []
+          },
+          {
+            "actionId": "filter_status",
+            "controlIds": []
+          },
+          {
+            "actionId": "filter_risk",
+            "controlIds": []
+          },
+          {
+            "actionId": "reset_filters",
+            "controlIds": []
+          },
+          {
+            "actionId": "select_segment",
+            "controlIds": []
+          },
+          {
+            "actionId": "select_detail_segment",
+            "controlIds": []
+          },
+          {
+            "actionId": "close_detail",
+            "controlIds": []
+          },
+          {
+            "actionId": "locate_today",
+            "controlIds": []
+          },
+          {
+            "actionId": "zoom_out",
+            "controlIds": []
+          },
+          {
+            "actionId": "zoom_in",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_edit",
+            "controlIds": []
+          },
+          {
+            "actionId": "update_simulation",
+            "controlIds": []
+          },
+          {
+            "actionId": "apply_edit",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_add",
+            "controlIds": []
+          },
+          {
+            "actionId": "add_segment",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_split",
+            "controlIds": []
+          },
+          {
+            "actionId": "update_split_preview",
+            "controlIds": []
+          },
+          {
+            "actionId": "split_segment",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_delete",
+            "controlIds": []
+          },
+          {
+            "actionId": "delete_segment",
+            "controlIds": []
+          },
+          {
+            "actionId": "auto_sequence",
+            "controlIds": []
+          },
+          {
+            "actionId": "undo",
+            "controlIds": []
+          },
+          {
+            "actionId": "revert_segment",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_discard",
+            "controlIds": []
+          },
+          {
+            "actionId": "discard_changes",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_impact",
+            "controlIds": []
+          },
+          {
+            "actionId": "continue_adjustment",
+            "controlIds": []
+          },
+          {
+            "actionId": "submit_audit",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_log",
+            "controlIds": []
+          },
+          {
+            "actionId": "open_export",
+            "controlIds": []
+          },
+          {
+            "actionId": "export_json",
+            "controlIds": []
+          },
+          {
+            "actionId": "export_csv",
+            "controlIds": []
+          },
+          {
+            "actionId": "import_json",
+            "controlIds": []
+          },
+          {
+            "actionId": "close_dialog",
+            "controlIds": []
+          }
+        ],
+        "information_items": [
+          {
+            "informationItemId": "application_overview",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "requirement_statistics",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "segment_statistics",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "workload_statistics",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "quarter_delivery_statistics",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "conflict_statistics",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "pending_change_statistics",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "query_conditions",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "query_result_summary",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "team_schedule_summary",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "person_schedule_summary",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "workday_timeline",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "schedule_segments",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "schedule_markers",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "requirement_identity",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "requirement_business_attributes",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "requirement_delivery",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "requirement_segment_details",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "current_change_summary",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "edit_reference",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "simulation_results",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "new_segment_inputs",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "split_preview",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "delete_confirmation_details",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "discard_confirmation_details",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "impact_summary",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "impact_details",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "audit_submission_scope",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "audit_application",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "change_history",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "export_import_scope",
+            "controlIds": []
+          },
+          {
+            "informationItemId": "operation_rules",
+            "controlIds": []
+          }
+        ]
+      },
+      "verification": {
+        "status": "pending",
+        "code_sha256": "",
+        "checks": [
+          {
+            "id": "product-action-bindings",
+            "status": "failed"
+          },
+          {
+            "id": "product-information-bindings",
+            "status": "failed"
+          },
+          {
+            "id": "no-unowned-business-ui",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      "error": "ui_design code validation failed after 3 attempts: Transform failed with 1 error:\n<stdin>:515:16: ERROR: Unterminated regular expression",
+      "generation_id": "ui-design-c33651a29d7b441084dc2349c0e7dcef"
+    }
+  ]
+}
