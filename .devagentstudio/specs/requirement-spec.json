@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "status": "draft",
+  "generated_at": "2026-12-11T02:10:33.936430+00:00",
+  "summary": "「外部api」是一个面向 PC 端的轻量应用，仅包含一个页面，用于通过接口获取并展示一个随机数。使用者为普通用户，打开页面即可查看接口返回的随机数，不区分权限。应用采用 side 导航布局，页头启用、页脚禁用；数据源类型为 database；不启用认证，不涉及权限控制。",
+  "source_request": "请为新应用「外部api」完成需求、产品、UI（可跳过）和技术规划。；应用场景：只有一个页面，页面上通过接口返回一个随机数；目标终端：PC。；导航布局：side，页头=启用，页脚=禁用。；数据源类型：database。；认证：不启用。；涉及权限控制：否。；初始管理员成员标识：未提供。；本轮按需求文档、产品规划、UI 设计（可按需跳过）和技术规划顺序推进，不直接生成业务代码。；补充确认：使用者角色为已选：普通用户",
+  "app_info": {
+    "name": "外部api",
+    "summary": "「外部api」是一个面向 PC 端的轻量应用，仅包含一个页面，用于通过接口获取并展示一个随机数。使用者为普通用户，打开页面即可查看接口返回的随机数，不区分权限。应用采用 side 导航布局，页头启用、页脚禁用；数据源类型为 database；不启用认证，不涉及权限控制。",
+    "target": "",
+    "route_root_path": "/page",
+    "target_terminal": "PC",
+    "navigation_layout": "side",
+    "header_enabled": true,
+    "footer_enabled": false,
+    "data_source_type": "database",
+    "menu_enabled": true
+  },
+  "user_roles": [
+    {
+      "name": "普通用户",
+      "description": "使用该应用唯一页面的业务参与者，打开页面查看接口返回的随机数，不区分权限。",
+      "id": "normal_user"
+    }
+  ],
+  "feature_modules": [
+    {
+      "name": "随机数展示管理",
+      "description": "应用唯一的业务能力模块：在单一页面上通过接口获取并展示一个随机数。模块管理的信息仅为一次接口调用返回的随机数结果；支持的操作是打开页面时发起接口获取一个随机数，并将返回结果展示给使用者。该模块不涉及随机数的录入、修改、删除、历史留存或分类管理，也不区分使用者权限，所有普通用户看到的页面能力一致。因应用只有一个页面且为首页，页面路径为根路径 '/'，作为应用入口直接承载随机数展示。",
+      "priority": "must",
+      "id": "random_number_display_management"
+    }
+  ],
+  "pages": [
+    {
+      "name": "随机数展示",
+      "path": "/page/random-number-display",
+      "module_id": "random_number_display_management",
+      "description": "应用唯一页面，也是应用首页入口。页面通过接口获取一个随机数并直接展示给使用者，例如以数字形式呈现接口返回的随机数值。页面不提供随机数的录入、编辑、删除或筛选操作，不展示随机数历史记录，使用者打开页面即可查看当前接口返回的随机数结果；应用页头启用、页脚禁用，采用 side 导航布局，页面仅面向普通用户，不设置权限差异。",
+      "pageId": "random_number_display"
+    }
+  ],
+  "entities": [],
+  "business_flows": [
+    {
+      "name": "随机数查看流程",
+      "steps": [
+        "普通用户打开「外部api」应用，进入随机数展示页面（根路径 '/'）。",
+        "页面通过接口获取一个随机数。",
+        "页面将接口返回的随机数展示给普通用户查看。"
+      ],
+      "id": "random_number_display_flow",
+      "description": "普通用户在 PC 端打开应用页面，通过接口获取并查看一个随机数的完整业务过程。该流程为应用唯一业务流程，不包含用户身份区分与权限校验动作。"
+    }
+  ],
+  "authorization_requirements": {
+    "sourceRefs": [],
+    "restrictedPages": [],
+    "restrictedOperations": []
+  },
+  "authentication_requirements": {
+    "sourceRefs": []
+  },
+  "acceptance_criteria": [],
+  "clarification_questions": [],
+  "agent_note": "{\"version\":\"1.0\",\"status\":\"completed\",\"generated_at\":\"2025-01-01T00:00:00Z\",\"app_info\":{\"name\":\"外部api\",\"summary\":\"「外部api」是一个面向 PC 端的轻量应用，仅包含一个页面，用于通过接口获取并展示一个随机数。使用者为普通用户，打开页面即可查看接口返回的随机数，不区分权限。应用采用 side 导航布局，页头启用、页脚禁用；数据源类型为 database；不启用认证，不涉及权限控制。\",\"route_root_path\":\"/\",\"target_terminal\":\"PC\",\"navigation_layout\":\"side\",\"header_enabled\":true,\"footer_enabled\":false,\"data_source_type\":\"database\"},\"user_roles\":[{\"id\":\"normal_user\",\"name\":\"普通用户\",\"description\":\"使用该应用唯一页面的业务参与者，打开页面查看接口返回的随机数，不区分权限。\"}],\"feature_modules\":[{\"id\":\"random_number_display_management\",\"name\":\"随机数展示管理\",\"description\":\"应用唯一的业务能力模块：在单一页面上通过接口获取并展示一个随机数。模块管理的信息仅为一次接口调用返回的随机数结果；支持的操作是打开页面时发起接口获取一个随机数，并将返回结果展示给使用者。该模块不涉及随机数的录入、修改、删除、历史留存或分类管理，也不区分使用者权限，所有普通用户看到的页面能力一致。因应用只有一个页面且为首页，页面路径为根路径 '/'，作为应用入口直接承载随机数展示。\"}],\"pages\":[{\"pageId\":\"random_number_display\",\"name\":\"随机数展示\",\"path\":\"/\",\"module_id\":\"random_number_display_management\",\"description\":\"应用唯一页面，也是应用首页入口。页面通过接口获取一个随机数并直接展示给使用者，例如以数字形式呈现接口返回的随机数值。页面不提供随机数的录入、编辑、删除或筛选操作，不展示随机数历史记录，使用者打开页面即可查看当前接口返回的随机数结果；应用页头启用、页脚禁用，采用 side 导航布局，页面仅面向普通用户，不设置权限差异。\"}],\"business_flows\":[{\"id\":\"random_number_display_flow\",\"name\":\"随机数查看流程\",\"description\":\"普通用户在 PC 端打开应用页面，通过接口获取并查看一个随机数的完整业务过程。该流程为应用唯一业务流程，不包含用户身份区分与权限校验动作。\",\"steps\":[\"普通用户打开「外部api」应用，进入随机数展示页面（根路径 '/'）。\",\"页面通过接口获取一个随机数。\",\"页面将接口返回的随机数展示给普通用户查看。\"]}],\"authentication_requirements\":{\"enabled\":false,\"sourceRefs\":[]},\"authorization_requirements\":{\"restrictedPages\":[],\"restrictedOperations\":[]}}",
+  "approved": true,
+  "confirmation_status": "confirmed",
+  "agent_spec_used": true,
+  "clarification_status": "clear",
+  "unresolved_requirement_dimensions": [],
+  "analyzed_by": {
+    "agent": "chat-model",
+    "mode": "direct",
+    "model": "deepseek-flash",
+    "source": "direct_chat_model"
+  },
+  "analysis_source": "direct_chat_model"
+}

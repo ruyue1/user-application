@@ -1,0 +1,86 @@
+{
+  "artifact_type": "technical-plan",
+  "architecture": {
+    "frontend": "基于单页应用生成页面、路由和 API 客户端。",
+    "backend": "后端技术栈固定为 Java8 + Springboot，提供真实 HTTP API、资源接口和业务契约实现。",
+    "data": "数据库固定使用 MySQL8，缓存固定使用 Redis。"
+  },
+  "entities": [],
+  "api_contracts": [
+    {
+      "id": "random_number",
+      "name": "随机数",
+      "base_path": "/api/random-number",
+      "authentication": {
+        "required": false
+      },
+      "schemas": {
+        "RandomNumberResult": {
+          "type": "object",
+          "properties": {
+            "randomNumber": {
+              "type": "integer",
+              "description": "当前获取到的随机数值"
+            }
+          },
+          "required": []
+        }
+      },
+      "endpoints": [
+        {
+          "id": "random_number.get",
+          "name": "获取随机数",
+          "method": "GET",
+          "path": "/api/random-number",
+          "summary": "获取一个随机数，返回随机数值，供页面直接展示。",
+          "parameters": [],
+          "request_schema_ref": null,
+          "response_schema_ref": "RandomNumberResult",
+          "error_codes": [],
+          "authentication": {
+            "required": false
+          }
+        }
+      ],
+      "entity_ids": []
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "random_number_display",
+      "references": {
+        "endpoint_dependencies": [
+          {
+            "endpoint_id": "random_number.get",
+            "usage": "页面初始加载时获取一个随机数并直接展示",
+            "trigger": "页面初始加载",
+            "required_for_initial_load": true
+          }
+        ],
+        "action_implementations": []
+      }
+    }
+  ],
+  "authorization_manifest": {
+    "schema_version": "authorization-manifest.v3",
+    "resources": [],
+    "bindings": {
+      "pages": [],
+      "actions": [],
+      "endpoints": []
+    },
+    "systemAuthorization": {
+      "adminRoleSeedKey": "",
+      "managementResourceKey": ""
+    },
+    "defaultRoleAuthorization": {
+      "roles": [],
+      "roleResourceGrants": []
+    },
+    "fingerprint": "sha256:322b4621177476bce45b77aeec3acf6bf4bb9ae05e952dcb8e69b82efbb03adc"
+  },
+  "sourceConfigRevision": 2,
+  "product_plan_sha256": "bea0dc5b497029accf5d74f5404d6fd547bfcfbd9c64ea3f42c4042482f19c9e",
+  "ui_designs_sha256": "8e3fbf83a70491d6b7f477fc91a5b04fd45cede02ed1a853a186923986c95df4",
+  "confirmation_status": "confirmed"
+}
