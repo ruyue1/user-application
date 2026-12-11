@@ -1,0 +1,1349 @@
+{
+  "artifact_type": "technical-plan",
+  "architecture": {
+    "frontend": "基于单页应用生成页面、路由和 API 客户端。",
+    "backend": "后端技术栈固定为 Java8 + Springboot，提供真实 HTTP API、资源接口和业务契约实现。",
+    "data": "数据库固定使用 MySQL8，缓存固定使用 Redis。"
+  },
+  "entities": [
+    {
+      "id": "requirement_schedule",
+      "name": "研发需求排期",
+      "description": "保存研发需求的已确认排期，用于排期查询及审批通过后的正式回写。",
+      "fields": [
+        {
+          "label": "需求编号（唯一标识）",
+          "description": "研发需求的稳定业务编号，全行唯一，每项需求必有值，系统生成且不可修改；用于关联所属排期段，不随排期段拆分、合并或展示编号重排而改变。",
+          "name": "code",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "需求名称",
+          "description": "简明表达需求业务目标的名称；缺失时展示为“未命名需求”，当前工作台不提供直接编辑入口。",
+          "name": "name",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "受理状态",
+          "description": "需求原始受理状态，保留业务实际值，不预设完整枚举；为“待评审”或“评审中”时，派生需求状态为“待评审”。",
+          "name": "accept_status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "需求状态",
+          "description": "只读派生状态：原始受理状态为待评审或评审中时为待评审；其余需求最早有效排期开始日早于或等于业务今天时为实施中，晚于今天或没有有效开始日时为排期中。三类状态互斥，不允许独立人工维护。",
+          "name": "status",
+          "type": "enum",
+          "required": true,
+          "enum_values": [
+            "实施中",
+            "排期中",
+            "待评审"
+          ]
+        },
+        {
+          "label": "优先级",
+          "description": "需求的业务优先程度，缺省为中，当前工作台不提供直接编辑入口；优先级参与自动顺排的具体方式待人工确认。",
+          "name": "priority",
+          "type": "enum",
+          "required": true,
+          "enum_values": [
+            "高",
+            "中",
+            "低"
+          ]
+        },
+        {
+          "label": "业务条线",
+          "description": "优先采用需求自带条线，否则按需求部门归属映射为零金、公金、风险合规，无法映射时归入其他中后台；保留实际业务条线值，不将映射类别限定为需求自带条线的完整枚举。",
+          "name": "business_line",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "需求部门",
+          "description": "提出需求的业务部门，用于业务条线映射和查询筛选；缺失时展示为“—”，当前工作台不提供直接编辑入口。",
+          "name": "department",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "需求负责人",
+          "description": "对需求业务结果负责的人员，保留业务数据中的姓名及工号标识；业务要求每项需求一人，缺失数据处理及完整性校验方式待人工确认。",
+          "name": "manager",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "需求对接人",
+          "description": "需求的业务联系人，保留现有联系人文本及人员标识；现有数据可能包含多人，最终人数约束待人工确认，不自行限定为单人。",
+          "name": "connect_person",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "对接部门",
+          "description": "需求业务对接所属部门，作为需求业务属性保留，可为空。",
+          "name": "connect_department",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "需求标签",
+          "description": "需求已具有的业务标签名称集合，不预设标签枚举，不新增标签分类或维护要求。",
+          "name": "tags",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "评审状态",
+          "description": "需求已有的业务评审状态，保留实际值；不等同于排期变更申请的审核状态，不据此判断实施组锁定或排期正式生效。",
+          "name": "review_status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "特性状态",
+          "description": "需求已有的特性状态，保留实际业务值，不预设未确认的状态枚举。",
+          "name": "feature_status",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "预计工作量",
+          "description": "需求业务数据中的预计工作量，单位为人天，非负数；与按实际排期段工作日数合计的总工作量分别表达，不用于每日零点七人天折算或独立修正排期段人天。",
+          "name": "estimated_workload",
+          "type": "decimal",
+          "required": false
+        },
+        {
+          "label": "关联实施组",
+          "description": "由所属排期段实施组去重汇总的实施组列表，一个需求可关联多个实施组；只读派生，不设置独立实施组编辑字段。",
+          "name": "implement_teams",
+          "type": "long_text",
+          "required": true
+        },
+        {
+          "label": "总工作量",
+          "description": "所属全部排期段工作量之和，单位为人天，为非负整数派生值。每段工作量等于其日期闭区间内的工作日数，包含自动上线投产子段，不允许独立人工维护。",
+          "name": "total_workload",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "排期段数",
+          "description": "所属全部排期段的数量，为非负整数派生值，包含自动上线投产子段；排期段数不少于二时命中多段排期筛选。",
+          "name": "segment_count",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "参与人数",
+          "description": "所属排期段实施人员去重后的数量，为非负整数派生值；超过一人时属于多人协同需求，同一人员承接多段不重复计数。",
+          "name": "participant_count",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "评审目标交付日",
+          "description": "需求业务确定的目标交付日期，可为空，作为超期判定基准；当前工作台只读展示，不提供直接编辑入口。",
+          "name": "target_delivery_date",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "预计交付日",
+          "description": "所属全部排期段最晚结束日期，包含自动生成的上线投产子段；无有效排期结束日期时为空。由排期计算产生，不允许人工填写；本实体保存已确认排期，提交审核不改变正式日期，仅审批通过并完成回写后更新。",
+          "name": "expected_delivery_date",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "目标交付差值工作日",
+          "description": "预计交付日相对评审目标交付日的有符号整数工作日差值，正数表示超期，负数表示距目标交付仍有工作日余量，零表示无工作日差值；按统一工作日日历计算，任一日期为空时为空，不允许独立人工维护。",
+          "name": "delivery_gap_workdays",
+          "type": "number",
+          "required": false
+        },
+        {
+          "label": "存在人员排期冲突",
+          "description": "所属排期段是否与同一实施人员承接的其他需求排期区间相交，为只读派生标记；同一需求内部重叠不计入不同需求冲突。冲突用于提示和筛选，不自动决定资源取舍或阻断调整。",
+          "name": "has_personnel_conflict",
+          "type": "boolean",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "requirement_schedule_segment",
+      "name": "研发需求排期段",
+      "description": "保存研发需求由实施人员承接的具体排期安排，用于管理多人分段协作及正式交付计划。",
+      "fields": [
+        {
+          "label": "记录ID（唯一标识）",
+          "description": "排期段的整数记录标识，每条记录必有值且在本实体内唯一；用于稳定关联及比较工作副本与已确认基线，不随排期编号重新生成而改变。",
+          "name": "id",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "需求编号",
+          "description": "所属研发需求的业务编号，用于关联该段承接的需求；一个需求可以包含多个实施人员承接的多个排期段。",
+          "name": "requirement_code",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "排期编号",
+          "description": "由需求编号加两位段序号自动生成。同一需求内按开始日期、结束日期和实施人员排序连续编号，拆分、合并、删除、撤销及导入后重新生成，不留空号、不重号，不允许人工填写，不作为稳定记录标识。",
+          "name": "schedule_code",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "实施人员",
+          "description": "实际承接本段工作的人员，保留业务数据中的姓名及工号标识；每段对应一名实施人员，更换人员时实施组同步为该人员所属团队。",
+          "name": "implement_person",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "实施组",
+          "description": "实施人员所属的研发团队，应与人员团队归属一致；所属实施组处于审核中锁定范围时，本段不得被再次调整。",
+          "name": "implement_team",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "实施角色",
+          "description": "人员在本段中的业务职责；普通段使用实施参与人或实施负责人，自动生成的上线投产子段使用上线投产。每项需求至少保留一名实施负责人。",
+          "name": "implement_role",
+          "type": "enum",
+          "required": true,
+          "enum_values": [
+            "实施参与人",
+            "实施负责人",
+            "上线投产"
+          ]
+        },
+        {
+          "label": "开始日期",
+          "description": "本段开始承接工作的日期。新增段不得早于排期下限，编辑时非工作日向后取最近工作日；进行中段保留历史起点的具体可修改范围待人工确认。",
+          "name": "start_date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "结束日期",
+          "description": "本段结束日期，不得早于开始日期。编辑试算时按开始日起包含当日的指定工作日数推算；需求预计交付日取全部排期段的最晚结束日期，包含自动上线投产子段。",
+          "name": "end_date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "label": "工作日数",
+          "description": "开始日期至结束日期闭区间内的工作日数量，按统一节假日及调休日历计算，为非负整数派生值，不允许独立人工维护；编辑工作量按至少一个工作日试算。",
+          "name": "workday_count",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "工作量",
+          "description": "本段人天工作量，按统一口径等于本段工作日数，为非负整数派生值，不使用每日零点七人天折算，不设独立人天修正；顺排保持工作量，拆分前后总工作量守恒。",
+          "name": "workload",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "不涉及上线投产",
+          "description": "表示普通段不需要上线投产，未配置时默认为否；为是时，即使结束日期落入封网窗口，也不追加上线投产子段。",
+          "name": "no_production_release",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "label": "自动上线投产段",
+          "description": "表示本段是否为封网规则自动生成的上线投产子段。普通段结束日期落入封网且涉及上线投产时，自动追加一个工作日的子段，沿用父段人员和实施组；子段不提供直接编辑、拆分、删除或撤回入口。",
+          "name": "is_auto_release",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "label": "父排期段记录ID",
+          "description": "自动上线投产子段关联的普通父段整数记录标识，子段必须有值，普通段为空；父段删除、结束日期移出封网或改为不涉及上线投产时，自动移除其子段，重复计算不得重复追加。",
+          "name": "parent_segment_id",
+          "type": "number",
+          "required": false
+        },
+        {
+          "label": "手动拆分锁定",
+          "description": "表示本段保留手动拆分形成的阶段边界；手动拆分产生的两段沿用原人员、实施组和角色，锁定边界后不参与相邻排期自动合并。",
+          "name": "is_manual_split",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "label": "拆分顺延",
+          "description": "表示本段具有自动避让拆分顺延标记，用于说明连带排期调整；符合相邻合并条件并完成合并后清除此标记，不等同于手动拆分锁定。",
+          "name": "is_split_delayed",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "label": "开始强制约束",
+          "description": "表示本段是否具有开始日期强制约束；当前业务用于标记及违反约束警告，不自行解释为阻断调整的条件。",
+          "name": "start_force",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "label": "强约束开始日期",
+          "description": "本段开始日期不得早于的指定日期，可为空；当前仅展示并在试算违反时警告，不提供约束维护入口。",
+          "name": "start_not_before_date",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "开始强制约束理由",
+          "description": "说明本段开始日期强制约束的业务原因，可为空，作为该人员本段约束说明保留。",
+          "name": "start_force_remark",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "结束强制约束",
+          "description": "表示本段是否具有结束日期强制约束；当前业务用于标记及违反约束警告，约束与封网后上线规则的优先关系待人工确认。",
+          "name": "end_force",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "label": "强约束结束日期",
+          "description": "本段结束日期不得晚于的指定日期，可为空；当前仅展示并在试算违反时警告，不提供约束维护入口。",
+          "name": "end_not_after_date",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "结束强制约束理由",
+          "description": "说明本段结束日期强制约束的业务原因，可为空，作为该人员本段约束说明保留。",
+          "name": "end_force_remark",
+          "type": "long_text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "id": "schedule_change_application",
+      "name": "排期变更审核申请",
+      "description": "保存整体排期变更申请及审核状态，用于暂存候选方案、识别审核中实施组并控制正式回写。",
+      "fields": [
+        {
+          "label": "申请编号（唯一标识）",
+          "description": "整体排期变更审核申请的稳定业务编号，每条申请必有值且在当前实体内唯一；提交成功后取得实际申请编号，用于关联所属完整全员快照及追溯变更记录。",
+          "name": "apply_no",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "变更说明",
+          "description": "提交申请时填写的本次排期调整原因或说明，可不填写。",
+          "name": "remark",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "审核状态",
+          "description": "申请当前的实际审核状态，提交成功后为审核中。审核中锁定所属快照涉及的实施组；审核通过后批量回写正式排期，回写完成后释放锁定；审核驳回或撤回时不回写正式排期并释放锁定。不得将提交成功视为正式生效。",
+          "name": "audit_status",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "提交时间",
+          "description": "整体排期变更申请成功提交审核的时间，用于申请展示和历史记录追溯。",
+          "name": "submitted_at",
+          "type": "datetime",
+          "required": true
+        },
+        {
+          "label": "受影响需求数",
+          "description": "本次申请覆盖的发起及受影响需求按需求编号去重后的数量，为正整数；同一需求涉及多个实施组时只计一个需求。",
+          "name": "affected_requirement_count",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "交付延期需求数",
+          "description": "本次申请中候选交付日相对提交时已确认基线延后的需求数量，为非负整数，按需求去重统计。",
+          "name": "delayed_requirement_count",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "最大延期工作日数",
+          "description": "本次申请中需求相对提交时已确认基线的最大交付延期工作日数，按统一工作日日历计算，为非负整数；没有延期需求时为零。",
+          "name": "max_delay_workdays",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "变更影响明细",
+          "description": "保留提交时逐需求的完整影响信息，包括需求编号、需求名称、变化段数摘要、变更类型、原交付日、新交付日、有符号交付变化工作日数、原新实施人员去重并集及风险评估。一个需求可具有多种已确认的变更类型；新增或移出需求没有可比交付日期时不补造日期差值。用于审核展示与完整历史追溯，不替代所属需求与实施组的完整全员排期快照。",
+          "name": "impact_details",
+          "type": "long_text",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "schedule_change_snapshot",
+      "name": "排期变更全员快照",
+      "description": "保存审核申请中每个需求与实施组的完整人员排期方案，用于审批通过后完整回写发起及受影响范围。",
+      "fields": [
+        {
+          "label": "记录ID（唯一标识）",
+          "description": "整数记录标识，唯一标识一条排期变更全员快照。",
+          "name": "id",
+          "type": "number",
+          "required": true
+        },
+        {
+          "label": "申请编号",
+          "description": "快照所属排期变更审核申请的编号。同一申请内，每个需求编号与实施组组合只能保存一条完整全员快照。",
+          "name": "apply_no",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "需求编号",
+          "description": "发起或受影响需求的业务编号，与实施组共同确定本条快照的业务范围。",
+          "name": "origin_code",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "实施组",
+          "description": "本条快照覆盖的实施组。快照须包含该需求在该实施组内全部人员的完整排期，未受影响人员保留原安排，用于审批通过后完整回写。",
+          "name": "implement_team",
+          "type": "text",
+          "required": true
+        },
+        {
+          "label": "实施负责人",
+          "description": "该需求在当前实施组的实施负责人，使用姓名与工号标识。",
+          "name": "implement_manager",
+          "type": "text",
+          "required": false
+        },
+        {
+          "label": "计划开始日期",
+          "description": "完整快照中的计划开始日期，与实施负责人排期工作量共同描述负责人安排。",
+          "name": "plan_start_time",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "计划结束日期",
+          "description": "完整快照中的计划结束日期，不得早于对应计划开始日期。",
+          "name": "plan_end_time",
+          "type": "date",
+          "required": false
+        },
+        {
+          "label": "实施负责人工作量",
+          "description": "实施负责人在本条快照中的工作量，单位为人天；按已确认口径由对应排期区间内的工作日数确定，不作为独立人天修正值。",
+          "name": "implement_manager_workload",
+          "type": "number",
+          "required": false
+        },
+        {
+          "label": "实施参与人",
+          "description": "该需求在当前实施组的全部实施参与人，包含调整人员与未受影响人员。人员以姓名与工号标识，多人以英文逗号分隔；排列顺序作为参与人各项排期信息的共同对齐顺序。",
+          "name": "implement_member",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人工作量",
+          "description": "全部实施参与人的工作量序列，单位为人天，以英文逗号分隔，与实施参与人顺序严格一一对应；各项按对应排期区间内的工作日数确定，未受影响人员保留原排期值。",
+          "name": "implement_member_workload",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人开始日期",
+          "description": "全部实施参与人的排期开始日期序列，各日期使用年月日格式，以英文逗号分隔，与实施参与人顺序严格一一对应；未受影响人员保留原日期。",
+          "name": "member_start_time",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人结束日期",
+          "description": "全部实施参与人的排期结束日期序列，各日期使用年月日格式，以英文逗号分隔，与实施参与人顺序严格一一对应；各结束日期不得早于对应开始日期，未受影响人员保留原日期。",
+          "name": "member_end_time",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人开始强制约束标记",
+          "description": "全部实施参与人的开始日期是否具有强制约束的标记序列，以英文逗号分隔，与实施参与人顺序严格一一对应，保留完整快照中的原有约束信息。",
+          "name": "member_start_force",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人开始强制约束理由",
+          "description": "全部实施参与人的开始日期强制约束理由序列，以美元符号分隔，与实施参与人顺序严格一一对应；无理由的位置保留空项，不得因省略空项造成错位。",
+          "name": "member_start_force_remark",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人结束强制约束标记",
+          "description": "全部实施参与人的结束日期是否具有强制约束的标记序列，以英文逗号分隔，与实施参与人顺序严格一一对应，保留完整快照中的原有约束信息。",
+          "name": "member_end_force",
+          "type": "long_text",
+          "required": false
+        },
+        {
+          "label": "实施参与人结束强制约束理由",
+          "description": "全部实施参与人的结束日期强制约束理由序列，以美元符号分隔，与实施参与人顺序严格一一对应；无理由的位置保留空项，不得因省略空项造成错位。",
+          "name": "member_end_force_remark",
+          "type": "long_text",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "api_contracts": [
+    {
+      "id": "requirement_schedule",
+      "name": "研发需求排期",
+      "base_path": "/api/requirement-schedule",
+      "authentication": {
+        "required": false
+      },
+      "schemas": {
+        "RequirementScheduleListResponse": {
+          "type": "object",
+          "properties": {
+            "lockedTeams": {
+              "type": "array",
+              "description": "当前处于审核中的实施组集合，每次查询返回最新锁定情况。命中集合的实施组不得再次调整排期或提交审核；审批通过并完成正式回写、审核驳回或撤回后释放锁定。",
+              "uniqueItems": true,
+              "items": {
+                "type": "string"
+              }
+            },
+            "list": {
+              "type": "array",
+              "description": "当前全量已确认需求排期列表，包含需求业务信息及关联排期段。尚未审批通过并完成回写的候选调整不作为正式排期返回。",
+              "items": {
+                "$ref": "RequirementScheduleListItem"
+              }
+            },
+            "applications": {
+              "type": "array",
+              "description": "最近四十次排期变更审核申请，按提交时间倒序返回，包含实际申请编号、当前审核状态、影响汇总及完整逐需求影响明细；无记录时返回空数组。",
+              "maxItems": 40,
+              "items": {
+                "$ref": "ScheduleChangeApplication"
+              }
+            }
+          },
+          "required": []
+        },
+        "RequirementScheduleListItem": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "需求编号，研发需求的稳定唯一标识，系统生成且不可修改，不随排期段调整或展示编号重排而改变。"
+            },
+            "name": {
+              "type": "string",
+              "description": "需求名称，简明表达需求业务目标；缺失时展示为“未命名需求”。"
+            },
+            "acceptStatus": {
+              "type": "string",
+              "description": "需求原始受理状态，保留实际业务值；为“待评审”或“评审中”时，需求派生状态为“待评审”。"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "实施中",
+                "排期中",
+                "待评审"
+              ],
+              "description": "只读派生需求状态。原始受理状态为待评审或评审中时为待评审；其余需求最早有效排期开始日早于或等于业务今天时为实施中，晚于今天或没有有效开始日时为排期中。"
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "高",
+                "中",
+                "低"
+              ],
+              "description": "需求业务优先级，缺省为中，当前工作台不提供直接编辑入口。"
+            },
+            "businessLine": {
+              "type": "string",
+              "description": "业务条线，优先使用需求自带条线，否则按需求部门映射为零金、公金、风险合规或其他中后台；保留实际业务条线值。"
+            },
+            "department": {
+              "type": "string",
+              "description": "提出需求的业务部门，用于条线映射及查询筛选；缺失时展示为“—”。"
+            },
+            "manager": {
+              "type": "string",
+              "description": "需求负责人，保留业务数据中的姓名及工号标识；缺失数据处理及完整性校验方式待人工确认。"
+            },
+            "connectPerson": {
+              "type": "string",
+              "description": "需求对接人，保留现有联系人文本及人员标识；现有数据可能包含多人，不自行限定为单人。"
+            },
+            "connectDepartment": {
+              "type": "string",
+              "description": "需求业务对接所属部门，可为空。"
+            },
+            "tags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "需求已有的业务标签名称集合，不预设标签枚举。"
+            },
+            "reviewStatus": {
+              "type": "string",
+              "description": "需求已有的业务评审状态，保留实际值，不等同于排期变更申请审核状态，不用于判断实施组锁定或正式生效。"
+            },
+            "featureStatus": {
+              "type": "string",
+              "description": "需求已有的特性状态，保留实际业务值，不预设状态枚举。"
+            },
+            "estimatedWorkload": {
+              "type": "number",
+              "minimum": 0,
+              "description": "需求业务数据中的预计工作量，单位为人天；与按排期段工作日数合计的总工作量分别表达，不用于独立修正排期段人天。"
+            },
+            "implementTeams": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true,
+              "description": "所属全部排期段实施组去重汇总的列表，为只读派生值。"
+            },
+            "totalWorkload": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "所属全部排期段工作量之和，单位为人天，包含自动上线投产子段；每段工作量等于其日期闭区间内的工作日数。"
+            },
+            "segmentCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "所属全部排期段数量，包含自动上线投产子段；不少于二时命中多段排期筛选。"
+            },
+            "participantCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "所属排期段实施人员去重后的数量；超过一人时属于多人协同需求，同一人员承接多段不重复计数。"
+            },
+            "targetDeliveryDate": {
+              "type": "string",
+              "format": "date",
+              "description": "评审目标交付日，可为空，作为超期判定基准，当前工作台只读展示。"
+            },
+            "expectedDeliveryDate": {
+              "type": "string",
+              "format": "date",
+              "description": "已确认排期中全部排期段的最晚结束日期，包含自动上线投产子段；无有效结束日期时为空。提交审核不改变正式日期，仅审批通过并完成回写后更新。"
+            },
+            "deliveryGapWorkdays": {
+              "type": "integer",
+              "description": "预计交付日相对评审目标交付日的有符号工作日差值，正数表示超期，负数表示仍有余量，零表示无工作日差值；按统一工作日日历计算，任一日期为空时为空。"
+            },
+            "hasPersonnelConflict": {
+              "type": "boolean",
+              "description": "所属排期段是否与同一实施人员承接的其他需求排期区间相交；同一需求内部重叠不计入不同需求冲突。仅用于提示和筛选，不自动阻断调整。"
+            },
+            "segments": {
+              "type": "array",
+              "items": {
+                "$ref": "RequirementScheduleSegment"
+              },
+              "description": "需求所属全部已确认排期段，包含自动上线投产子段；实施组筛选命中需求后仍返回该需求全部排期段，保留后续操作所需的稳定记录标识。"
+            }
+          },
+          "required": []
+        },
+        "RequirementScheduleSegment": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "integer",
+              "description": "排期段记录的唯一整数标识，用于稳定关联及比较工作副本与已确认基线，不随排期编号重排而改变。"
+            },
+            "requirementCode": {
+              "type": "string",
+              "description": "所属研发需求的需求编号，对应需求的唯一标识 code。"
+            },
+            "scheduleCode": {
+              "type": "string",
+              "description": "由需求编号加两位段序号自动生成的排期编号；同一需求内按开始日期、结束日期和实施人员排序连续编号，不留空号、不重号，不作为稳定记录标识，不允许人工填写。"
+            },
+            "implementPerson": {
+              "type": "string",
+              "description": "承接本段工作的实施人员，保留姓名及工号标识，每段对应一名人员。"
+            },
+            "implementTeam": {
+              "type": "string",
+              "description": "实施人员所属实施组，与人员团队归属一致；该组处于审核中锁定范围时，本段不得再次调整。"
+            },
+            "implementRole": {
+              "type": "string",
+              "enum": [
+                "实施参与人",
+                "实施负责人",
+                "上线投产"
+              ],
+              "description": "人员在本段中的职责；普通段为实施参与人或实施负责人，自动上线投产子段为上线投产。每项需求至少保留一名实施负责人。"
+            },
+            "startDate": {
+              "type": "string",
+              "format": "date",
+              "description": "本段开始日期，使用年月日格式。新增段不得早于排期下限，编辑试算时非工作日向后取最近工作日；进行中段历史起点的可修改范围待人工确认。"
+            },
+            "endDate": {
+              "type": "string",
+              "format": "date",
+              "description": "本段结束日期，使用年月日格式，不得早于开始日期；编辑试算按开始日起包含当日的指定工作日数推算。"
+            },
+            "workdayCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "起止日期闭区间内按统一节假日及调休日历计算的工作日数，为非负整数派生值，不允许独立人工维护。"
+            },
+            "workload": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "本段工作量，单位为人天，等于本段工作日数；不使用每日零点七人天折算，不允许独立修正，顺排保持工作量，拆分前后总工作量守恒。"
+            },
+            "noProductionRelease": {
+              "type": "boolean",
+              "description": "是否不涉及上线投产；未配置时默认为否。为是时，即使普通段结束日期落入封网窗口，也不追加上线投产子段。"
+            },
+            "isAutoRelease": {
+              "type": "boolean",
+              "description": "是否为封网规则自动生成的一个工作日上线投产子段；子段沿用父段人员及实施组，不提供直接编辑、拆分、删除或撤回入口。"
+            },
+            "parentSegmentId": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "自动上线投产子段关联的普通父段唯一整数标识，与排期段 id 类型一致；子段必须有值，普通段为空。父段删除、结束日期移出封网或改为不涉及上线投产时自动移除子段。"
+            },
+            "isManualSplit": {
+              "type": "boolean",
+              "description": "是否保留手动拆分形成的阶段边界；手动拆分段沿用原人员、实施组和角色，锁定边界后不参与相邻排期自动合并。"
+            },
+            "isSplitDelayed": {
+              "type": "boolean",
+              "description": "是否具有自动避让拆分顺延标记，用于说明连带调整；符合相邻合并条件并完成合并后清除此标记，不等同于手动拆分锁定。"
+            },
+            "startForce": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "是否具有开始日期强制约束；用于约束标记及违反约束警告，不作为已确认的调整阻断条件。"
+            },
+            "startNotBeforeDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "开始日期不得早于的指定日期，可为空；当前只读展示，试算违反时警告，不提供维护入口。"
+            },
+            "startForceRemark": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "本段开始日期强制约束的业务理由，可为空。"
+            },
+            "endForce": {
+              "type": [
+                "boolean",
+                "null"
+              ],
+              "description": "是否具有结束日期强制约束；用于约束标记及违反约束警告，与封网后上线规则的优先关系待人工确认。"
+            },
+            "endNotAfterDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date",
+              "description": "结束日期不得晚于的指定日期，可为空；当前只读展示，试算违反时警告，不提供维护入口。"
+            },
+            "endForceRemark": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "本段结束日期强制约束的业务理由，可为空。"
+            }
+          },
+          "required": []
+        },
+        "ScheduleChangeApplication": {
+          "type": "object",
+          "properties": {
+            "applyNo": {
+              "type": "string",
+              "description": "申请编号，排期变更审核申请的稳定唯一标识，提交成功后取得实际编号，用于关联完整全员快照和追溯变更记录。"
+            },
+            "remark": {
+              "type": "string",
+              "description": "本次排期调整的原因或说明，可不填写。"
+            },
+            "auditStatus": {
+              "type": "string",
+              "description": "申请当前的实际审核状态，提交成功后为审核中。审核中锁定快照涉及的实施组；审批通过并完成正式排期回写后释放锁定；审核驳回或撤回时不回写正式排期并释放锁定。提交成功不表示正式生效。"
+            },
+            "submittedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "整体排期变更申请成功提交审核的时间，用于申请展示和历史追溯。"
+            },
+            "affectedRequirementCount": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "申请覆盖的发起及受影响需求按需求编号去重后的数量。同一需求涉及多个实施组时仅计一次。"
+            },
+            "delayedRequirementCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "候选交付日相对提交时已确认基线延后的需求数量，按需求编号去重统计。"
+            },
+            "maxDelayWorkdays": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "申请中需求相对提交时已确认基线的最大交付延期工作日数，按统一工作日日历计算，没有延期需求时为零。"
+            },
+            "impactDetails": {
+              "type": "array",
+              "description": "提交时逐需求的完整变更影响明细，用于审核展示和历史追溯，不替代需求与实施组组合的完整全员排期快照。",
+              "items": {
+                "$ref": "ScheduleChangeImpactDetail"
+              }
+            }
+          },
+          "required": []
+        },
+        "ScheduleChangeImpactDetail": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "需求编号，对应研发需求的稳定唯一标识，不随排期段拆分、合并或展示编号重排而改变。"
+            },
+            "name": {
+              "type": "string",
+              "description": "需求名称；缺失时展示为“未命名需求”。"
+            },
+            "segmentChangeSummary": {
+              "type": "string",
+              "description": "该需求相对已确认基线的排期段变化摘要，用于说明变化段数及排期结构变化。"
+            },
+            "changeTypes": {
+              "type": "array",
+              "description": "该需求相对已确认基线的变更类型集合，同一需求可以同时具有多种变更类型。",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "enum": [
+                  "拆分",
+                  "排期重组",
+                  "排期删除",
+                  "整体平移",
+                  "工期调整",
+                  "人员调整",
+                  "工作量调整",
+                  "新增需求",
+                  "需求移出"
+                ]
+              }
+            },
+            "originalDeliveryDate": {
+              "type": "string",
+              "format": "date",
+              "nullable": true,
+              "description": "已确认基线中的需求预计交付日，包含自动上线投产子段；没有有效基线交付日期时为空。"
+            },
+            "newDeliveryDate": {
+              "type": "string",
+              "format": "date",
+              "nullable": true,
+              "description": "候选排期中全部排期段的最晚结束日期，包含自动上线投产子段；没有有效候选交付日期时为空。"
+            },
+            "deliveryChangeWorkdays": {
+              "type": "integer",
+              "nullable": true,
+              "description": "新交付日相对原交付日的有符号工作日差值，按统一工作日日历计算；正数表示延期，负数表示提前，零表示无工作日差值。任一交付日期为空时为空，新增或移出需求不得补造差值。"
+            },
+            "affectedPersons": {
+              "type": "array",
+              "description": "该需求原排期与候选排期实施人员的去重并集，保留姓名及工号标识。",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "description": "实施人员姓名及工号标识。"
+              }
+            },
+            "riskAssessment": {
+              "type": "string",
+              "description": "依据目标交付日和相对基线的交付变化确定的风险标签。新交付超过目标且相对基线延期为调整后超期，其他超期为存量超期；未被超期标签覆盖时，延期超过七个工作日为延期较大，延期一至七个工作日为交付顺延，提前为交付提前，交付不变但排期有变化为已调整；需求新增或移出且无可比交付变化时为结构变更。",
+              "enum": [
+                "调整后超期",
+                "存量超期",
+                "延期较大",
+                "交付顺延",
+                "交付提前",
+                "已调整",
+                "结构变更"
+              ]
+            }
+          },
+          "required": []
+        },
+        "SubmitScheduleAuditRequest": {
+          "type": "object",
+          "properties": {
+            "remark": {
+              "type": "string",
+              "description": "本次排期调整的原因或说明，选填。"
+            },
+            "details": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "ScheduleAuditSnapshotRequest"
+              },
+              "description": "待提交审核的完整全员排期快照集合，覆盖发起及全部受影响的需求与实施组。每个元素对应一个需求编号与实施组组合，同一组合不得重复；须包含该需求在该实施组内全部人员的完整排期，未受影响人员保留原安排。人员、日期、工作量及约束标记序列以英文逗号分隔并严格按顺序一一对应，约束理由序列以美元符号分隔并保留空项。无变更或涉及审核中锁定实施组时不得提交；提交成功仅进入审核中，不改变正式排期，审批通过并完成回写后才更新已确认基线。"
+            }
+          },
+          "required": [
+            "details"
+          ]
+        },
+        "ScheduleAuditSnapshotRequest": {
+          "type": "object",
+          "properties": {
+            "originCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "发起或受影响需求的业务编号，对应研发需求的唯一标识 code。与 implementTeam 共同确定完整全员快照范围，同一次提交中该组合不得重复。"
+            },
+            "implementTeam": {
+              "type": "string",
+              "minLength": 1,
+              "description": "快照覆盖的实施组，应与实施人员所属团队一致。须包含该需求在本组内全部人员的完整排期，未受影响人员保留原安排；不得提交涉及审核中锁定实施组的变更。"
+            },
+            "implementManager": {
+              "type": "string",
+              "description": "该需求在当前实施组的实施负责人，使用姓名与工号标识。"
+            },
+            "planStartTime": {
+              "type": "string",
+              "format": "date",
+              "description": "实施负责人的计划开始日期，格式为 yyyy-MM-dd。"
+            },
+            "planEndTime": {
+              "type": "string",
+              "format": "date",
+              "description": "实施负责人的计划结束日期，格式为 yyyy-MM-dd，不得早于对应计划开始日期。"
+            },
+            "implementManagerWorkload": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "实施负责人工作量，单位为人天，等于对应排期日期闭区间内的工作日数，不允许独立修正人天。"
+            },
+            "implementMember": {
+              "type": "string",
+              "description": "该需求在当前实施组的全部实施参与人，使用姓名与工号标识，多人以英文逗号分隔。包含调整人员及未受影响人员，排列顺序作为参与人各项排期信息的共同对齐顺序。"
+            },
+            "implementMemberWorkload": {
+              "type": "string",
+              "pattern": "^(?:[0-9]+(?:,[0-9]+)*)?$",
+              "description": "全部实施参与人的非负整数工作量序列，单位为人天，以英文逗号分隔，与 implementMember 顺序严格一一对应。每项等于对应排期日期闭区间内的工作日数，未受影响人员保留原排期值；无参与人时可为空字符串。"
+            },
+            "memberStartTime": {
+              "type": "string",
+              "description": "全部实施参与人的排期开始日期序列，每项格式为 yyyy-MM-dd，以英文逗号分隔，与 implementMember 顺序严格一一对应，未受影响人员保留原日期。"
+            },
+            "memberEndTime": {
+              "type": "string",
+              "description": "全部实施参与人的排期结束日期序列，每项格式为 yyyy-MM-dd，以英文逗号分隔，与 implementMember 顺序严格一一对应。每项不得早于对应开始日期，未受影响人员保留原日期。"
+            },
+            "memberStartForce": {
+              "type": "string",
+              "description": "全部实施参与人的开始日期强制约束标记序列，以英文逗号分隔，与 implementMember 顺序严格一一对应，保留完整快照中的原有约束信息；约束用于警告，不自行作为阻断调整条件。"
+            },
+            "memberStartForceRemark": {
+              "type": "string",
+              "description": "全部实施参与人的开始日期强制约束理由序列，以美元符号分隔，与 implementMember 顺序严格一一对应。无理由的位置保留空项，不得省略空项造成错位。"
+            },
+            "memberEndForce": {
+              "type": "string",
+              "description": "全部实施参与人的结束日期强制约束标记序列，以英文逗号分隔，与 implementMember 顺序严格一一对应，保留完整快照中的原有约束信息；约束用于警告，不自行作为阻断调整条件。"
+            },
+            "memberEndForceRemark": {
+              "type": "string",
+              "description": "全部实施参与人的结束日期强制约束理由序列，以美元符号分隔，与 implementMember 顺序严格一一对应。无理由的位置保留空项，不得省略空项造成错位。"
+            }
+          },
+          "required": [
+            "originCode",
+            "implementTeam"
+          ]
+        },
+        "SubmitScheduleAuditResponse": {
+          "type": "object",
+          "properties": {
+            "applyNo": {
+              "type": "string",
+              "description": "提交成功后取得的实际排期变更审核申请编号，唯一标识本次申请，用于关联完整全员快照及追溯变更记录。",
+              "example": "SC202612090001"
+            },
+            "auditStatus": {
+              "type": "string",
+              "enum": [
+                "审核中"
+              ],
+              "description": "提交成功后的审核状态，固定为审核中。相关实施组进入锁定范围；提交成功不代表正式排期生效，仅在审批通过并完成回写后更新已确认排期。",
+              "example": "审核中"
+            }
+          },
+          "required": []
+        }
+      },
+      "endpoints": [
+        {
+          "id": "requirement_schedule.list",
+          "name": "查询研发需求排期与审核锁定实施组",
+          "method": "POST",
+          "path": "/api/requirement-schedule/list",
+          "summary": "不分页查询全量已确认研发需求排期，返回需求业务属性、完整人员排期及当前审核中的实施组集合 lockedTeams，供工作台展示、前端筛选、统计和候选调整复用。审核中实施组禁止再次调整或提交；尚未审批通过的候选调整不作为正式排期返回。",
+          "parameters": [],
+          "request_schema_ref": null,
+          "response_schema_ref": "RequirementScheduleListResponse",
+          "error_codes": [],
+          "authentication": {
+            "required": false
+          }
+        },
+        {
+          "id": "requirement_schedule.submitAudit",
+          "name": "整体提交排期变更审核",
+          "method": "POST",
+          "path": "/api/requirement-schedule/submit-audit",
+          "summary": "将发起及全部受影响的需求与实施组完整全员快照一次性提交单级审核，可附选填变更说明。每个需求编号 originCode 与实施组 implementTeam 组合只能出现一次，须包含未受影响成员的原排期，人员及各项排期序列严格对齐；校验快照非空、组合不重复及字段格式，禁止重复提交已锁定实施组。成功返回申请编号 applyNo 和审核状态 auditStatus（审核中），暂存候选方案并锁定相关实施组，不立即更新正式排期；审批通过后批量回写并在完成后释放锁定，驳回或撤回时不回写并释放锁定。",
+          "parameters": [],
+          "request_schema_ref": "SubmitScheduleAuditRequest",
+          "response_schema_ref": "SubmitScheduleAuditResponse",
+          "error_codes": [
+            "INVALID_ARGUMENT",
+            "DUPLICATE_SNAPSHOT",
+            "TEAM_LOCKED",
+            "NO_CHANGES"
+          ],
+          "authentication": {
+            "required": false
+          }
+        }
+      ],
+      "entity_ids": [
+        "requirement_schedule",
+        "requirement_schedule_segment",
+        "schedule_change_application",
+        "schedule_change_snapshot"
+      ]
+    },
+    {
+      "id": "schedule_change_application",
+      "name": "排期变更审核申请",
+      "base_path": "/api/schedule-change-applications",
+      "authentication": {
+        "required": false
+      },
+      "schemas": {
+        "PageResult": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "符合查询条件的排期变更审核申请总数。"
+            },
+            "current": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "当前页码，从第一页开始。"
+            },
+            "pageSize": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "每页返回的申请记录数量。"
+            },
+            "list": {
+              "type": "array",
+              "description": "当前页的排期变更审核申请记录列表。",
+              "items": {
+                "$ref": "ScheduleChangeApplicationListItem"
+              }
+            }
+          },
+          "required": []
+        },
+        "ScheduleChangeApplicationListItem": {
+          "type": "object",
+          "properties": {
+            "applyNo": {
+              "type": "string",
+              "description": "申请编号，排期变更审核申请的稳定唯一标识，提交成功后取得实际编号。"
+            },
+            "remark": {
+              "type": "string",
+              "description": "本次排期调整的原因或说明，可不填写。"
+            },
+            "auditStatus": {
+              "type": "string",
+              "description": "申请当前的实际审核状态。提交成功后为审核中，涉及实施组锁定；审批通过并完成正式排期回写后释放锁定，审核驳回或撤回时不回写并释放锁定。提交成功不表示正式排期生效。"
+            },
+            "submittedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "排期变更申请成功提交审核的时间。"
+            },
+            "affectedRequirementCount": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "申请覆盖的发起及受影响需求按需求编号去重后的数量，同一需求涉及多个实施组时只计一次。"
+            },
+            "delayedRequirementCount": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "候选交付日相对提交时已确认基线延后的需求数量，按需求编号去重统计。"
+            },
+            "maxDelayWorkdays": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "申请中需求相对提交时已确认基线的最大交付延期工作日数，按统一工作日日历计算，没有延期需求时为零。"
+            },
+            "impactDetails": {
+              "type": "array",
+              "description": "提交时逐需求的完整变更影响明细，用于审核展示和历史追溯，不替代需求与实施组组合的完整全员排期快照。",
+              "items": {
+                "$ref": "ScheduleChangeImpactDetail"
+              }
+            }
+          },
+          "required": []
+        },
+        "ScheduleChangeImpactDetail": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "description": "研发需求的稳定业务编号，对应研发需求排期的唯一标识 code。"
+            },
+            "name": {
+              "type": "string",
+              "description": "需求名称，缺失时展示为“未命名需求”。"
+            },
+            "changedSegmentSummary": {
+              "type": "string",
+              "description": "本次调整中该需求的变化段数摘要。"
+            },
+            "changeTypes": {
+              "type": "array",
+              "description": "该需求本次调整涉及的变更类型，可同时包含多种类型。",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "拆分",
+                  "排期重组",
+                  "排期删除",
+                  "整体平移",
+                  "工期调整",
+                  "人员调整",
+                  "工作量调整",
+                  "新增需求",
+                  "需求移出"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "originalDeliveryDate": {
+              "type": "string",
+              "format": "date",
+              "nullable": true,
+              "description": "提交时已确认基线中的预计交付日，取原全部排期段的最晚结束日期，包含自动上线投产子段；没有有效原交付日期时为空。"
+            },
+            "newDeliveryDate": {
+              "type": "string",
+              "format": "date",
+              "nullable": true,
+              "description": "本次候选方案的预计交付日，取调整后全部排期段的最晚结束日期，包含自动上线投产子段；没有有效新交付日期时为空。"
+            },
+            "deliveryChangeWorkdays": {
+              "type": "integer",
+              "nullable": true,
+              "description": "新交付日相对原交付日的有符号工作日差值，按统一工作日日历计算；正数表示延期，负数表示提前，零表示无工作日差值。任一交付日期不可比时为空，不补造日期差值。"
+            },
+            "affectedImplementPersons": {
+              "type": "array",
+              "description": "该需求原排期与候选排期实施人员的去重并集，保留人员姓名及工号标识。",
+              "items": {
+                "type": "string",
+                "description": "实施人员的姓名及工号标识。"
+              },
+              "uniqueItems": true
+            },
+            "riskAssessment": {
+              "type": "string",
+              "description": "依据目标交付日及本次交付变化确定的风险标签。新交付日晚于目标且相对基线延期为调整后超期；晚于目标但非本次延期造成为存量超期。未被超期标签覆盖时，延期超过七个工作日为延期较大，延期一至七个工作日为交付顺延，提前为交付提前，交付不变但排期变化为已调整。需求新增或移出且无可比交付变化时为结构变更。",
+              "enum": [
+                "调整后超期",
+                "存量超期",
+                "延期较大",
+                "交付顺延",
+                "交付提前",
+                "已调整",
+                "结构变更"
+              ]
+            }
+          },
+          "required": []
+        }
+      },
+      "endpoints": [
+        {
+          "id": "schedule_change_application.list",
+          "name": "查询近期排期变更审核记录",
+          "method": "GET",
+          "path": "/api/schedule-change-applications",
+          "summary": "分页查询最近40次排期变更审核申请，按提交时间倒序返回申请编号 applyNo、提交时间、当前实际审核状态、变更说明、受影响需求数、交付延期需求数、最大延期工作日数及提交时完整的逐需求变更影响明细，供近期变更日志与审核记录展示复用。提交审核不代表正式排期生效，正式排期仅在审批通过并回写完成后更新。本接口仅查询记录，不提供审批办理、撤回申请或再次提交能力；整体提交审核及刷新正式排期与审核锁定实施组复用已冻结接口。",
+          "parameters": [
+            {
+              "name": "current",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 1,
+                "description": "当前页码，从第一页开始。"
+              }
+            },
+            {
+              "name": "pageSize",
+              "in": "query",
+              "required": false,
+              "schema": {
+                "type": "integer",
+                "minimum": 1,
+                "default": 20,
+                "description": "每页返回的申请记录数量。"
+              }
+            }
+          ],
+          "request_schema_ref": null,
+          "response_schema_ref": "PageResult",
+          "error_codes": [],
+          "authentication": {
+            "required": false
+          }
+        }
+      ],
+      "entity_ids": [
+        "schedule_change_application",
+        "schedule_change_snapshot",
+        "requirement_schedule",
+        "requirement_schedule_segment"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "pageId": "development_requirement_schedule_review_console",
+      "references": {
+        "endpoint_dependencies": [
+          {
+            "endpoint_id": "requirement_schedule.list",
+            "usage": "读取全量已确认需求排期、完整人员排期和审核中实施组，供排期展示、前端筛选统计、候选推演及锁定校验使用。",
+            "trigger": "页面初始加载、刷新页面查询最新排期，以及提交审核成功后重新查询排期与审核锁定情况。",
+            "required_for_initial_load": true
+          },
+          {
+            "endpoint_id": "schedule_change_application.list",
+            "usage": "读取最近40次审核申请及完整影响明细，供近期变更日志和实际审核状态展示使用，不由排期列表接口代替返回。",
+            "trigger": "页面初始加载、刷新页面查询最新排期时同步刷新关联审核记录、打开变更日志时查询，以及提交审核成功后更新审核记录。",
+            "required_for_initial_load": true
+          },
+          {
+            "endpoint_id": "requirement_schedule.submitAudit",
+            "usage": "一次性提交发起及全部受影响需求与实施组的完整全员排期快照，获取实际申请编号和审核状态；成功后锁定相关实施组，不立即改变正式基线。",
+            "trigger": "在变更影响分析中确认整体提交审核时，执行整体提交完整排期步骤。",
+            "required_for_initial_load": false
+          }
+        ],
+        "action_implementations": [
+          {
+            "actionId": "refresh_schedule",
+            "endpointId": "requirement_schedule.list"
+          },
+          {
+            "actionId": "submit_review",
+            "stepBindings": [
+              {
+                "stepId": "submit_complete_schedule",
+                "endpointId": "requirement_schedule.submitAudit"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "authorization_manifest": {
+    "schema_version": "authorization-manifest.v3",
+    "resources": [],
+    "bindings": {
+      "pages": [],
+      "actions": [],
+      "endpoints": []
+    },
+    "systemAuthorization": {
+      "adminRoleSeedKey": "",
+      "managementResourceKey": ""
+    },
+    "defaultRoleAuthorization": {
+      "roles": [],
+      "roleResourceGrants": []
+    },
+    "fingerprint": "sha256:322b4621177476bce45b77aeec3acf6bf4bb9ae05e952dcb8e69b82efbb03adc"
+  },
+  "sourceConfigRevision": 2,
+  "product_plan_sha256": "4079b998e0d696d7e1737db8d51245e4ac6c74378c13f41f94a1aa8ac7d43081",
+  "ui_designs_sha256": "39c93f88a40e5d517b66754ac58b2fa8e86eb388f0e94bcecbfecfa1b2878055",
+  "confirmation_status": "confirmed"
+}

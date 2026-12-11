@@ -1,0 +1,404 @@
+{
+  "schema_version": "ui-manifest.v3",
+  "confirmation_status": "confirmed",
+  "product_plan_sha256": "4079b998e0d696d7e1737db8d51245e4ac6c74378c13f41f94a1aa8ac7d43081",
+  "pages": [
+    {
+      "pageId": "development_requirement_schedule_review_console",
+      "page_key": "DevelopmentRequirementScheduleReviewConsole",
+      "preview_path": "/page/development-requirement-schedule-review-console",
+      "code_path": "/Users/maomao/Documents/行外开发XcodeAgent/ith/121101/.devagentstudio/ui-design/pages/DevelopmentRequirementScheduleReviewConsole/index.tsx",
+      "status": "confirmed",
+      "bindings": {
+        "actions": [
+          {
+            "actionId": "search",
+            "controlIds": [
+              "search-control"
+            ]
+          },
+          {
+            "actionId": "filter",
+            "controlIds": [
+              "filter-control"
+            ]
+          },
+          {
+            "actionId": "reset_filters",
+            "controlIds": [
+              "reset_filters-control"
+            ]
+          },
+          {
+            "actionId": "select_segment",
+            "controlIds": [
+              "select_segment-control"
+            ],
+            "uiEffect": "选中排期段并打开关联需求详情"
+          },
+          {
+            "actionId": "close_details",
+            "controlIds": [
+              "close_details-control"
+            ],
+            "uiEffect": "关闭需求详情并清除选中状态"
+          },
+          {
+            "actionId": "locate_today",
+            "controlIds": [
+              "locate_today-control"
+            ],
+            "uiEffect": "将时间轴定位至业务今天附近"
+          },
+          {
+            "actionId": "zoom_out",
+            "controlIds": [
+              "zoom_out-control"
+            ],
+            "uiEffect": "缩小时间轴并更新工作日像素宽度"
+          },
+          {
+            "actionId": "zoom_in",
+            "controlIds": [
+              "zoom_in-control"
+            ],
+            "uiEffect": "放大时间轴并更新工作日像素宽度"
+          },
+          {
+            "actionId": "open_edit",
+            "controlIds": [
+              "open_edit-control"
+            ],
+            "uiEffect": "打开普通排期段编辑试算弹窗"
+          },
+          {
+            "actionId": "simulate_edit",
+            "controlIds": [
+              "simulate_edit-control"
+            ]
+          },
+          {
+            "actionId": "apply_edit",
+            "controlIds": [
+              "apply_edit-control"
+            ]
+          },
+          {
+            "actionId": "open_add",
+            "controlIds": [
+              "open_add-control"
+            ],
+            "uiEffect": "打开当前需求新增排期段弹窗"
+          },
+          {
+            "actionId": "add_segment",
+            "controlIds": [
+              "add_segment-control"
+            ]
+          },
+          {
+            "actionId": "open_split",
+            "controlIds": [
+              "open_split-control"
+            ],
+            "uiEffect": "打开普通排期段拆分预览弹窗"
+          },
+          {
+            "actionId": "preview_split",
+            "controlIds": [
+              "preview_split-control"
+            ]
+          },
+          {
+            "actionId": "split_segment",
+            "controlIds": [
+              "split_segment-control"
+            ]
+          },
+          {
+            "actionId": "open_delete",
+            "controlIds": [
+              "open_delete-control"
+            ],
+            "uiEffect": "打开删除排期段影响确认弹窗"
+          },
+          {
+            "actionId": "delete_segment",
+            "controlIds": [
+              "delete_segment-control"
+            ]
+          },
+          {
+            "actionId": "auto_schedule",
+            "controlIds": [
+              "auto_schedule-control"
+            ]
+          },
+          {
+            "actionId": "undo",
+            "controlIds": [
+              "undo-control"
+            ]
+          },
+          {
+            "actionId": "revert_segment",
+            "controlIds": [
+              "revert_segment-control"
+            ]
+          },
+          {
+            "actionId": "open_discard",
+            "controlIds": [
+              "open_discard-control"
+            ],
+            "uiEffect": "打开放弃全部变更确认弹窗"
+          },
+          {
+            "actionId": "discard_changes",
+            "controlIds": [
+              "discard_changes-control"
+            ]
+          },
+          {
+            "actionId": "open_impact",
+            "controlIds": [
+              "open_impact-control"
+            ],
+            "uiEffect": "打开排期变更影响分析弹窗"
+          },
+          {
+            "actionId": "continue_adjusting",
+            "controlIds": [
+              "continue_adjusting-control"
+            ],
+            "uiEffect": "关闭影响分析并返回继续调整"
+          },
+          {
+            "actionId": "submit_review",
+            "controlIds": [
+              "submit_review-control"
+            ],
+            "uiEffect": "整体提交审核成功后打开申请结果弹窗",
+            "stepEffects": [
+              {
+                "stepId": "show_submission_result",
+                "uiEffect": "整体提交审核成功后打开申请结果弹窗"
+              }
+            ]
+          },
+          {
+            "actionId": "open_log",
+            "controlIds": [
+              "open_log-control"
+            ],
+            "uiEffect": "打开近期变更日志弹窗"
+          },
+          {
+            "actionId": "open_export",
+            "controlIds": [
+              "open_export-control"
+            ],
+            "uiEffect": "打开排期台账导入导出弹窗"
+          },
+          {
+            "actionId": "export_json",
+            "controlIds": [
+              "export_json-control"
+            ]
+          },
+          {
+            "actionId": "export_csv",
+            "controlIds": [
+              "export_csv-control"
+            ]
+          },
+          {
+            "actionId": "import_json",
+            "controlIds": [
+              "import_json-control"
+            ]
+          },
+          {
+            "actionId": "close_dialog",
+            "controlIds": [
+              "close_dialog-control"
+            ],
+            "uiEffect": "关闭弹窗且不应用未确认输入"
+          },
+          {
+            "actionId": "refresh_schedule",
+            "controlIds": [
+              "refresh_schedule-control"
+            ]
+          }
+        ],
+        "information_items": [
+          {
+            "informationItemId": "workspace_identity",
+            "controlIds": [
+              "workspace_identity-display"
+            ]
+          },
+          {
+            "informationItemId": "requirement_statistics",
+            "controlIds": [
+              "requirement_statistics-display"
+            ]
+          },
+          {
+            "informationItemId": "segment_statistics",
+            "controlIds": [
+              "segment_statistics-display"
+            ]
+          },
+          {
+            "informationItemId": "workload_statistics",
+            "controlIds": [
+              "workload_statistics-display"
+            ]
+          },
+          {
+            "informationItemId": "quarter_delivery",
+            "controlIds": [
+              "quarter_delivery-display"
+            ]
+          },
+          {
+            "informationItemId": "conflict_statistics",
+            "controlIds": [
+              "conflict_statistics-display"
+            ]
+          },
+          {
+            "informationItemId": "pending_changes",
+            "controlIds": [
+              "pending_changes-display"
+            ]
+          },
+          {
+            "informationItemId": "query_conditions",
+            "controlIds": [
+              "query_conditions-display"
+            ]
+          },
+          {
+            "informationItemId": "team_person_schedule",
+            "controlIds": [
+              "team_person_schedule-display"
+            ]
+          },
+          {
+            "informationItemId": "calendar_and_markers",
+            "controlIds": [
+              "calendar_and_markers-display"
+            ]
+          },
+          {
+            "informationItemId": "requirement_identity",
+            "controlIds": [
+              "requirement_identity-display"
+            ]
+          },
+          {
+            "informationItemId": "requirement_business_attributes",
+            "controlIds": [
+              "requirement_business_attributes-display"
+            ]
+          },
+          {
+            "informationItemId": "delivery_comparison",
+            "controlIds": [
+              "delivery_comparison-display"
+            ]
+          },
+          {
+            "informationItemId": "segment_details",
+            "controlIds": [
+              "segment_details-display"
+            ]
+          },
+          {
+            "informationItemId": "edit_simulation",
+            "controlIds": [
+              "edit_simulation-display"
+            ]
+          },
+          {
+            "informationItemId": "addition_and_split",
+            "controlIds": [
+              "addition_and_split-display"
+            ]
+          },
+          {
+            "informationItemId": "destructive_change_summary",
+            "controlIds": [
+              "destructive_change_summary-display"
+            ]
+          },
+          {
+            "informationItemId": "impact_summary",
+            "controlIds": [
+              "impact_summary-display"
+            ]
+          },
+          {
+            "informationItemId": "impact_details",
+            "controlIds": [
+              "impact_details-display"
+            ]
+          },
+          {
+            "informationItemId": "risk_assessment",
+            "controlIds": [
+              "risk_assessment-display"
+            ]
+          },
+          {
+            "informationItemId": "review_submission_scope",
+            "controlIds": [
+              "review_submission_scope-display"
+            ]
+          },
+          {
+            "informationItemId": "approval_and_locking",
+            "controlIds": [
+              "approval_and_locking-display"
+            ]
+          },
+          {
+            "informationItemId": "change_history",
+            "controlIds": [
+              "change_history-display"
+            ]
+          },
+          {
+            "informationItemId": "export_import_scope",
+            "controlIds": [
+              "export_import_scope-display"
+            ]
+          }
+        ]
+      },
+      "verification": {
+        "status": "passed",
+        "code_sha256": "2df5499b29e222d7f2c3fec5776593c6a4e66e4ecbc8c9ccc20946715c4c0b2f",
+        "checks": [
+          {
+            "id": "product-action-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "product-information-bindings",
+            "status": "passed"
+          },
+          {
+            "id": "no-unowned-business-ui",
+            "status": "passed"
+          }
+        ],
+        "errors": []
+      },
+      "code_sha256": "2df5499b29e222d7f2c3fec5776593c6a4e66e4ecbc8c9ccc20946715c4c0b2f"
+    }
+  ]
+}

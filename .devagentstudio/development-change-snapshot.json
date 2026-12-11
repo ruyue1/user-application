@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "sourceBranch": "v_xafh_app_1",
+  "changeId": null,
+  "writtenAt": "2026-12-11T02:58:53.249402+00:00",
+  "pages": {
+    "development_requirement_schedule_review_console": "added"
+  },
+  "entities": {
+    "requirement_schedule": "added",
+    "requirement_schedule_segment": "added",
+    "schedule_change_application": "added",
+    "schedule_change_snapshot": "added"
+  },
+  "endpoints": {
+    "requirement_schedule": {
+      "requirement_schedule.list": "added",
+      "requirement_schedule.submitAudit": "added"
+    },
+    "schedule_change_application": {
+      "schedule_change_application.list": "added"
+    }
+  }
+}
