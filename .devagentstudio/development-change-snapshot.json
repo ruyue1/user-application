@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "sourceBranch": "v_OO_1",
+  "changeId": null,
+  "writtenAt": "2026-12-11T08:02:38.816133+00:00",
+  "pages": {
+    "development_requirement_schedule_review_console": "added"
+  },
+  "entities": {
+    "requirement_schedule": "added",
+    "schedule_audit_application": "added",
+    "schedule_audit_snapshot": "added",
+    "schedule_change_log": "added"
+  },
+  "endpoints": {
+    "requirement_schedule": {
+      "requirement_schedule.list": "added",
+      "requirement_schedule.submitAudit": "added",
+      "requirement_schedule.listChangeLogs": "added"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "application": {
+    "id": "1796955527987-grp1pm",
+    "name": "西安分行应用"
+  },
+  "updatedAt": "2026-12-11T06:50:37.265986Z",
+  "revision": 1,
+  "developmentArtifacts": {
+    "pages": {},
+    "entities": {},
+    "endpoints": {},
+    "outOfScope": []
+  },
+  "activeRunId": null,
+  "activeExecutions": {},
+  "resourceLocks": {
+    "application": null,
+    "pages": {},
+    "apiContracts": {},
+    "endpoints": {},
+    "dataSources": {}
+  },
+  "pendingRevisionImpact": null,
+  "activeFormalRevision": null,
+  "error": null,
+  "extensions": {}
+}
